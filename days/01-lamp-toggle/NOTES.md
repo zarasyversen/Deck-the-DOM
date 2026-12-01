@@ -50,7 +50,7 @@ A cozy lamp in a little room. Flip the switch, or click the lamp itself, and the
 - [x] **Targets:** the switch is 52×30 px, and the whole lamp is clickable.
 - [x] **Forced colours:** tested in a Windows contrast theme (Night sky) and in Chrome's emulation. The "on" track and bulb use `Highlight`, so on and off are clear in both.
 - [x] **Hex audit:** clean.
-- [ ] **Page:** retest after the layout change. Check that the title is announced, the date eyebrow is read before the `h1`, and the back link comes last, inside the content info landmark.
+- [x] **Page:** retested after the layout change. The title is announced, the date eyebrow is read before the `h1`, and the back link comes last, inside the content info landmark.
 
 ## Screenshots
 - [Forced colours, Windows Night sky](../../screenshots/lamp-forced-colors-windows-night-sky.png)
