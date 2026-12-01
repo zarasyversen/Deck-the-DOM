@@ -1,0 +1,27 @@
+# Day NN: Component name
+
+**Date:** NN December 2026
+
+## What we built
+A short description of the component, plus the native element or ARIA pattern it uses.
+
+## What AI got wrong for accessibility
+- **Mistake:**
+  **WCAG:** (for example 4.1.2 Name, Role, Value)
+  **Fix:**
+
+(Copy each lesson to `LESSONS.md` too.)
+
+## Decisions worth remembering
+-
+
+## Test checklist
+- [ ] **Keyboard:** everything works with Tab, Shift+Tab, Enter and Space (plus arrows or Esc where the pattern expects them). Focus is always visible and the focus order makes sense.
+- [ ] **Screen reader (VoiceOver + Safari):** names, roles and states are announced, and state changes are heard.
+- [ ] **Reduced motion:** animation is removed or softened. Anything that moves for more than 5 s has a pause control.
+- [ ] **Zoom:** works at 320 px wide and at 400% zoom with no horizontal scroll.
+- [ ] **Contrast:** text has at least 4.5:1 and UI parts and graphics at least 3:1, in both light and dark mode.
+- [ ] **Targets:** every target is at least 24×24 px.
+- [ ] **Forced colours:** in Windows High Contrast (or emulated in DevTools), boundaries, icons and focus are still visible.
+- [ ] **Hex audit:** the grep in `CLAUDE.md` finds nothing in this folder.
+- [ ] **Page:** `lang="en"`, the title pattern is right, there is one `h1`, and the back link works.

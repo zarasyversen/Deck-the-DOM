@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Day NN: Component name
+   Use semantic tokens only, such as var(--color-text) and var(--space-s).
+   No hex, rgb or hsl here. If you need a new colour, add it to
+   shared/tokens.css with its contrast ratio.
+   ========================================================================== */
+
+.day-header,
+.day-main {
+  inline-size: min(100% - 2 * var(--space-s), 48rem);
+  margin-inline: auto;
+}
+
+.day-header {
+  padding-block: var(--space-m);
+}
+
+.day-main {
+  padding-block-end: var(--space-2xl);
+}
+
+.day-main h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+}
+
+.day-intro {
+  margin-block: var(--space-2xs) var(--space-l);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-l);
+}
+
+/* ---- Component --------------------------------------------------------- */

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deck the DOM</title>
+  <meta name="description" content="An advent calendar of small, cute and accessible UI components.">
+  <link rel="stylesheet" href="shared/tokens.css">
+  <link rel="stylesheet" href="shared/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hub-header">
+    <p class="hub-eyebrow">Advent calendar 2026</p>
+    <h1>Deck the DOM</h1>
+    <p class="hub-intro">
+      One small, cute and accessible UI component every build day,
+      from 1 to 18 December.
+    </p>
+  </header>
+
+  <main class="hub-main">
+    <h2 class="hub-heading">The calendar</h2>
+
+    <!--
+      Each door is a list item. To open a door when its build is ready,
+      swap <div class="door__inner"> for <a class="door__inner" href="days/NN-name/index.html">
+      (include index.html, because a bare folder link shows a file listing from file://)
+      and change the label from "Not open yet" to the build name.
+    -->
+    <ol class="calendar" role="list">
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-01"><span class="door__num">1</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-02"><span class="door__num">2</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+      <li class="door door--customer">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-03"><span class="door__num">3</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label"><span aria-hidden="true">☕ </span>Customer day</span>
+        </div>
+      </li>
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-04"><span class="door__num">4</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-05"><span class="door__num">5</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-06"><span class="door__num">6</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-07"><span class="door__num">7</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-08"><span class="door__num">8</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-09"><span class="door__num">9</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+      <li class="door door--customer">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-10"><span class="door__num">10</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label"><span aria-hidden="true">☕ </span>Customer day</span>
+        </div>
+      </li>
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-11"><span class="door__num">11</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-12"><span class="door__num">12</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-13"><span class="door__num">13</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-14"><span class="door__num">14</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-15"><span class="door__num">15</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-16"><span class="door__num">16</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+      <li class="door door--customer">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-17"><span class="door__num">17</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label"><span aria-hidden="true">☕ </span>Customer day</span>
+        </div>
+      </li>
+      <li class="door">
+        <div class="door__inner">
+          <time class="door__date" datetime="2026-12-18"><span class="door__num">18</span><span class="visually-hidden"> December</span></time>
+          <span class="door__label">Not open yet</span>
+        </div>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>

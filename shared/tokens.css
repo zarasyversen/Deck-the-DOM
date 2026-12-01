@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Deck the DOM: shared design tokens
+   --------------------------------------------------------------------------
+   This is the ONLY file allowed to contain raw colour values.
+
+   Layer 1, palette primitives: the brand colours and derived shades.
+            Builds never use these directly.
+   Layer 2, semantic tokens: what a colour is FOR. Builds use only these.
+            Only this layer changes for dark mode.
+
+   Contrast ratios are WCAG 2.x, measured against the background noted.
+   Text needs at least 4.5:1. UI parts and graphics need at least 3:1.
+   ========================================================================== */
+
+:root {
+  /* ---- Layer 1: brand palette (mostly too light for text) ------------- */
+  --saffron:    #F6BD60;
+  --linen:      #F7EDE2;
+  --pale-pink:  #F5CAC3;
+  --sage:       #84A59D;
+  --coral:      #F28482;
+  --slate:      #424B54;
+  --mauve:      #B38D97;
+  --dusty-rose: #D5ACA9;
+  --sand:       #EBCFB2;
+  --warm-grey:  #C5BAAF;
+
+  /* ---- Layer 1: derived shades -------------------------------------- */
+  --cream:        #FCF8F3; /* lighter linen, for raised surfaces          */
+  --coral-ink:    #A8403D; /* 5.24 on linen, 5.73 on cream                */
+  --sage-ink:     #3F5E57; /* 6.16 on linen, 6.73 on cream                */
+  --mauve-ink:    #7A5560; /* 5.51 on linen, 6.03 on cream                */
+  --saffron-ink:  #8A5A00; /* 5.13 on linen, 5.61 on cream                */
+  --night:        #22272D; /* dark-mode page; 13.01 against linen         */
+  --night-raised: #2E353C; /* dark-mode raised surface                    */
+
+  /* ---- Type ----------------------------------------------------------- */
+  --font-body: ui-rounded, "SF Pro Rounded", system-ui, -apple-system,
+               "Segoe UI", Roboto, sans-serif;
+  --font-size-s:   0.875rem;
+  --font-size-m:   1rem;
+  --font-size-l:   1.25rem;
+  --font-size-xl:  clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+  --font-size-2xl: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+  --line-height-tight: 1.15;
+  --line-height-body:  1.55;
+
+  /* ---- Spacing -------------------------------------------------------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs:  0.75rem;
+  --space-s:   1rem;
+  --space-m:   1.5rem;
+  --space-l:   2rem;
+  --space-xl:  3rem;
+  --space-2xl: 4.5rem;
+
+  /* ---- Shape ---------------------------------------------------------- */
+  --radius-s:    0.5rem;
+  --radius-m:    1rem;
+  --radius-l:    1.5rem;
+  --radius-pill: 999px;
+  --border-width: 2px;
+  --focus-width:  3px;
+  --focus-offset: 3px;
+  --target-min:   24px;   /* WCAG 2.5.8; prefer 44px for primary actions */
+
+  /* ---- Motion --------------------------------------------------------- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+  --ease-out:    cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- Layer 2: semantic colours, LIGHT (default) ------------------- */
+  --color-bg:          var(--linen);
+  --color-surface:     var(--cream);
+  --color-text:        var(--slate);      /* 7.68 on bg, 8.39 on surface */
+  --color-text-strong: var(--night);      /* 13.01 on bg                 */
+  --color-text-muted:  var(--mauve-ink);  /* 5.51 on bg, 6.03 on surface */
+  --color-link:        var(--coral-ink);  /* 5.24 on bg                  */
+  --color-accent:      var(--coral-ink);  /* for text and icons, 5.24    */
+  --color-focus:       var(--coral-ink);  /* 5.24 against bg (needs 3:1) */
+  --color-border:      var(--mauve-ink);  /* UI boundaries, 5.51 on bg   */
+  --color-border-soft: var(--dusty-rose); /* decorative only, NOT 3:1    */
+
+  --color-badge-bg:    var(--coral-ink);
+  --color-badge-text:  var(--cream);      /* 5.73 on badge-bg            */
+
+  --color-shadow: color-mix(in srgb, var(--slate) 18%, transparent);
+
+  /* Festive fills (doors, cards). Text on them is --night:
+     saffron 8.86, pale-pink 10.11, sand 10.10, dusty-rose 7.38,
+     sage 5.62, warm-grey 7.89.
+     Watch out: --slate text on sage (3.32), coral (3.55) and
+     dusty-rose (4.35) FAILS. */
+  --color-festive-1-bg:   var(--saffron);
+  --color-festive-2-bg:   var(--pale-pink);
+  --color-festive-3-bg:   var(--sage);
+  --color-festive-4-bg:   var(--sand);
+  --color-festive-5-bg:   var(--dusty-rose);
+  --color-festive-1-text: var(--night);
+  --color-festive-2-text: var(--night);
+  --color-festive-3-text: var(--night);
+  --color-festive-4-text: var(--night);
+  --color-festive-5-text: var(--night);
+  --color-quiet-bg:       var(--warm-grey); /* resting states, e.g. Thursdays */
+  --color-quiet-text:     var(--night);     /* 7.89 on warm-grey             */
+}
+
+/* ---- Layer 2: semantic colours, DARK ---------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:          var(--night);
+    --color-surface:     var(--night-raised);
+    --color-text:        var(--linen);      /* 13.01 on bg, 10.75 on surface */
+    --color-text-strong: var(--linen);
+    --color-text-muted:  var(--dusty-rose); /* 7.38 on bg, 6.09 on surface   */
+    --color-link:        var(--coral);      /* 6.02 on bg                    */
+    --color-accent:      var(--coral);
+    --color-focus:       var(--saffron);    /* 8.86 against bg               */
+    --color-border:      var(--warm-grey);  /* 7.89 on bg, 6.52 on surface   */
+    --color-border-soft: var(--mauve);
+
+    --color-badge-bg:    var(--saffron);
+    --color-badge-text:  var(--night);      /* 8.86 on badge-bg              */
+
+    --color-shadow: color-mix(in srgb, black 45%, transparent);
+
+    /* In dark mode, festive things sit on the raised surface with pastel
+       text, so they glow instead of shouting. Pastel on --night-raised:
+       saffron 7.31, pale-pink 8.35, sage 4.64, sand 8.34, dusty-rose 6.09. */
+    --color-festive-1-bg:   var(--night-raised);
+    --color-festive-2-bg:   var(--night-raised);
+    --color-festive-3-bg:   var(--night-raised);
+    --color-festive-4-bg:   var(--night-raised);
+    --color-festive-5-bg:   var(--night-raised);
+    --color-festive-1-text: var(--saffron);
+    --color-festive-2-text: var(--pale-pink);
+    --color-festive-3-text: var(--sage);
+    --color-festive-4-text: var(--sand);
+    --color-festive-5-text: var(--dusty-rose);
+    --color-quiet-bg:       var(--night);
+    --color-quiet-text:     var(--warm-grey); /* 7.89 on night */
+  }
+}
+
+/* ---- Reduced motion: durations collapse, so transitions become instant -- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
+}
