@@ -13,6 +13,7 @@ The goals:
 - `days/01-lamp-toggle/`, `days/02-like-button/` and so on: one folder per build, each with its own `index.html`, `style.css`, `app.js` and a `NOTES.md`.
 - `shared/tokens.css` holds shared colours, fonts and spacing, so every build looks like part of the same family.
 - `shared/base.css` holds the shared reset, focus ring, `.visually-hidden`, `.skip-link` and `.back-link`. Every page loads `tokens.css`, then `base.css`, then its own `style.css`.
+- Every build page follows the template: the title is "1 December: Name · Deck the DOM", matching the hub door's link text, and a date eyebrow sits above the `h1`. The "Back to the calendar" link goes in a `<footer>` after `<main>`, so the content is heard first.
 - `days/_template/` is the starter for each build. Copy it to `days/NN-name/`, where NN is the **date** (Thursdays are skipped, so there is no `03`, `10` or `17`).
 - `LESSONS.md` is a running list of accessibility mistakes AI made and how I fixed them.
 

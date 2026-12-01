@@ -106,6 +106,26 @@
   --color-festive-5-text: var(--night);
   --color-quiet-bg:       var(--warm-grey); /* resting states, e.g. Thursdays */
   --color-quiet-text:     var(--night);     /* 7.89 on warm-grey             */
+
+  /* Switch (1.4.11: boundary and thumb need 3:1) */
+  --color-switch-track:     var(--linen);
+  --color-switch-border:    var(--mauve-ink); /* 6.03 on surface              */
+  --color-switch-thumb:     var(--mauve-ink); /* 5.51 on track                */
+  --color-switch-track-on:  var(--sage-ink);  /* 5.08 even on the lamp glow   */
+  --color-switch-border-on: var(--sage-ink);
+  --color-switch-thumb-on:  var(--cream);     /* 6.73 on track-on             */
+
+  /* Lamp illustration (decorative) and its glow.
+     Glow at full strength over surface = #F8D59B. On it: --night 10.73,
+     but --color-text-muted only 4.55 and --color-link 4.32 (FAILS).
+     Only --color-text-strong goes on the glow. */
+  --color-lamp-outline: var(--night);
+  --color-lamp-face:    var(--night);     /* 6.02 on the coral shade */
+  --color-lamp-shade:   var(--coral);
+  --color-lamp-body:    var(--sand);
+  --color-lamp-bulb:    var(--warm-grey);
+  --color-lamp-bulb-on: var(--saffron);
+  --color-glow: color-mix(in srgb, var(--saffron) 60%, transparent);
 }
 
 /* ---- Layer 2: semantic colours, DARK ---------------------------------- */
@@ -142,6 +162,47 @@
     --color-festive-5-text: var(--dusty-rose);
     --color-quiet-bg:       var(--night);
     --color-quiet-text:     var(--warm-grey); /* 7.89 on night */
+
+    --color-switch-track:     var(--night);
+    --color-switch-border:    var(--warm-grey); /* 6.52 on surface           */
+    --color-switch-thumb:     var(--warm-grey); /* 7.89 on track             */
+    --color-switch-track-on:  var(--saffron);   /* 4.20 on the lamp glow     */
+    --color-switch-border-on: var(--saffron);
+    --color-switch-thumb-on:  var(--night);     /* 8.86 on track-on          */
+
+    /* Glow over surface = #605745. On it: --linen 6.17, but
+       --color-text-muted 3.50 and --color-link 2.85 (FAIL). */
+    --color-lamp-outline: var(--warm-grey);
+    --color-lamp-face:    var(--night);   /* 6.02 on the coral shade */
+    --color-lamp-shade:   var(--coral);
+    --color-lamp-body:    var(--mauve);
+    --color-lamp-bulb:    var(--slate);
+    --color-lamp-bulb-on: var(--saffron);
+    --color-glow: color-mix(in srgb, var(--saffron) 25%, transparent);
+  }
+}
+
+/* ---- Forced colours (Windows contrast themes) ---------------------------
+   The browser replaces author colours with the user's own palette. System
+   colour keywords (Canvas, CanvasText, Highlight, HighlightText) mean
+   "whatever the user picked for this role", and the browser respects them.
+   This is the ONLY place outside the palette where colour keywords may appear. */
+@media (forced-colors: active) {
+  :root {
+    --color-switch-track:     Canvas;
+    --color-switch-border:    CanvasText;
+    --color-switch-thumb:     CanvasText;
+    --color-switch-track-on:  Highlight;
+    --color-switch-border-on: Highlight;
+    --color-switch-thumb-on:  HighlightText;
+
+    --color-lamp-outline: CanvasText;
+    --color-lamp-face:    CanvasText;
+    --color-lamp-shade:   Canvas;
+    --color-lamp-body:    Canvas;
+    --color-lamp-bulb:    Canvas;
+    --color-lamp-bulb-on: Highlight;
+    --color-glow: transparent;
   }
 }
 

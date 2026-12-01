@@ -1,4 +1,4 @@
-# Day NN: Component name
+# NN December: Component name
 
 **Date:** NN December 2026
 
@@ -24,4 +24,4 @@ A short description of the component, plus the native element or ARIA pattern it
 - [ ] **Targets:** every target is at least 24×24 px.
 - [ ] **Forced colours:** in Windows High Contrast (or emulated in DevTools), boundaries, icons and focus are still visible.
 - [ ] **Hex audit:** the grep in `CLAUDE.md` finds nothing in this folder.
-- [ ] **Page:** `lang="en"`, the title pattern is right, there is one `h1`, and the back link works.
+- [ ] **Page:** `lang="en"`, the title is "D December: Name · Deck the DOM", there is one `h1` with the date eyebrow above it, and the back link in the footer works.

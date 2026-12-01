@@ -29,12 +29,15 @@
       (include index.html, because a bare folder link shows a file listing from file://)
       and change the label from "Not open yet" to the build name.
     -->
+    <!-- role="list" looks redundant, but it is needed: Safari + VoiceOver drops
+         list semantics when CSS sets list-style: none. Tested 1 Dec 2026:
+         without it, NVDA and Narrator (Chrome) still say "list", Safari does not. -->
     <ol class="calendar" role="list">
       <li class="door">
-        <div class="door__inner">
-          <time class="door__date" datetime="2026-12-01"><span class="door__num">1</span><span class="visually-hidden"> December</span></time>
-          <span class="door__label">Not open yet</span>
-        </div>
+        <a class="door__inner" href="days/01-lamp-toggle/index.html">
+          <time class="door__date" datetime="2026-12-01"><span class="door__num">1</span><span class="visually-hidden"> December:</span></time>
+          <span class="door__label">Cozy lamp toggle</span>
+        </a>
       </li>
       <li class="door">
         <div class="door__inner">
