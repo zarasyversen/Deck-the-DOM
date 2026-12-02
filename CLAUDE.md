@@ -10,7 +10,7 @@ The goals:
 
 ## Structure
 - `index.html`, `style.css` and `app.js` make up the hub: an advent calendar page where each door links to that day's build.
-- `days/01-lamp-toggle/`, `days/02-like-button/` and so on: one folder per build, each with its own `index.html`, `style.css`, `app.js` and a `NOTES.md`.
+- `days/01-lamp-toggle/`, `days/02-cookie-match/` and so on: one folder per build, each with its own `index.html`, `style.css` and `NOTES.md`, plus an `app.js` only when the build needs JavaScript.
 - `shared/tokens.css` holds shared colours, fonts and spacing, so every build looks like part of the same family.
 - `shared/base.css` holds the shared reset, focus ring, `.visually-hidden`, `.skip-link` and `.back-link`. Every page loads `tokens.css`, then `base.css`, then its own `style.css`.
 - Every build page follows the template: the title is "1 December: Name · Deck the DOM", matching the hub door's link text, and a date eyebrow sits above the `h1`. The "Back to the calendar" link goes in a `<footer>` after `<main>`, so the content is heard first.
@@ -47,6 +47,13 @@ I'm a certified Web Accessibility Specialist and I test every build.
 - Respect `prefers-reduced-motion`. Anything that moves for more than 5 seconds needs a pause control.
 - Works at 320 px wide and at 400% zoom.
 - `lang="en"` on every page, and a sensible heading structure and page title.
+
+## How I test
+- Screen readers: VoiceOver + Safari on Mac, and NVDA + Chrome on Windows.
+- Forced colours: a real Windows contrast theme and Chrome's emulation.
+- I can't test speech input (Voice Control). For Label in Name, I check the accessible name in the accessibility tree instead.
+- Touch: Chrome DevTools device mode, which emulates touch and `hover: none`.
+- Claude runs the hex audit and the contrast calculations before handing over, so they aren't on my manual test list.
 
 ## How each build day works
 1. I tell you the component. You propose a short plan and wait for my go-ahead.

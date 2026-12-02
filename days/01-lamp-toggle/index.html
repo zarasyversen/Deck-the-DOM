@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="../../shared/tokens.css">
   <link rel="stylesheet" href="../../shared/base.css">
   <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
 </head>
 <body>
   <main class="day-main">
@@ -16,11 +15,6 @@
     <p class="day-intro">Switch on the lamp to warm up the room.</p>
 
     <div class="room">
-      <!--
-        The whole label is clickable, so clicking the lamp toggles it too.
-        The accessible name is just "Lamp", because the SVG is aria-hidden.
-        The name never changes. Only the switch state (on/off) does.
-      -->
       <label class="lamp">
         <svg class="lamp__art" viewBox="0 0 200 230" aria-hidden="true">
           <rect class="lamp__body" x="55" y="198" width="90" height="22" rx="11"/>

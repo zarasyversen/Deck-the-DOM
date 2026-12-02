@@ -39,9 +39,7 @@
   font-size: var(--font-size-l);
 }
 
-/* ---- Room -------------------------------------------------------------
-   The glow lowers contrast for muted text and links (see tokens.css),
-   so only --color-text-strong goes inside the room. */
+/* ---- Room ------------------------------------------------------------- */
 .room {
   position: relative;
   isolation: isolate;
@@ -125,7 +123,6 @@
   transform-origin: center;
 }
 
-/* Lit state, driven purely by CSS. No JavaScript needed. */
 .room:has(.switch:checked) .lamp__bulb            { fill: var(--color-lamp-bulb-on); }
 .room:has(.switch:checked) .lamp__face--sleepy    { opacity: 0; }
 .room:has(.switch:checked) .lamp__face--awake     { opacity: 1; }
@@ -143,10 +140,7 @@
   font-weight: 700;
 }
 
-/* ---- Switch -------------------------------------------------------------
-   The real checkbox, restyled with appearance: none. It stays focusable,
-   keeps Space-to-toggle and keeps its label, with nothing hidden.
-   The track has a border, so it survives forced colours. */
+/* ---- Switch ----------------------------------------------------------- */
 .switch {
   --switch-w: 3.25rem;
   --switch-h: 1.875rem;
@@ -192,7 +186,6 @@
   background-color: var(--color-switch-thumb-on);
 }
 
-/* Right-to-left: the thumb moves the other way */
 .switch:checked:dir(rtl)::before {
   translate: calc(-1 * (var(--switch-w) - var(--switch-h))) 0;
 }

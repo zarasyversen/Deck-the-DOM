@@ -7,8 +7,8 @@ This is a running list of accessibility mistakes AI made while building Deck the
 ```md
 ## Day NN · Component name
 - **Mistake:** what the AI did
-  **WCAG:** number and name of the success criterion
-  **Fix:** what we changed, and why it works
+  - **WCAG:** number and name of the success criterion
+  - **Fix:** what we changed, and why it works
 ```
 
 ---
@@ -18,26 +18,26 @@ This is a running list of accessibility mistakes AI made while building Deck the
 ## Day 00 · Setup and hub
 
 - **Mistake:** the closed doors have a decorative "ribbon" stripe behind the label. Contrast was checked against the door colour, but not against the ribbon. On the sage door in dark mode, text over the ribbon dropped to 3.69:1.
-  **WCAG:** 1.4.3 Contrast (Minimum)
-  **Fix:** the number and label sit on a small solid "gift tag" in the door's own colour, so the ribbon passes behind the tag, never behind the text.
-  **Takeaway:** check contrast against *every* layer behind text: gradients, overlays, patterns and glows.
+  - **WCAG:** 1.4.3 Contrast (Minimum)
+  - **Fix:** the number and label sit on a small solid "gift tag" in the door's own colour, so the ribbon passes behind the tag, never behind the text.
+  - **Takeaway:** check contrast against *every* layer behind text: gradients, overlays, patterns and glows.
 
 - **Mistake:** the AI added `role="list"` to the calendar `<ol>` with no comment. It looked like redundant ARIA, so I removed it. NVDA and Narrator in Chrome still announced the list, but Safari + VoiceOver didn't, because WebKit drops list semantics when CSS sets `list-style: none`.
-  **WCAG:** 1.3.1 Info and Relationships (the list structure was lost in Safari)
-  **Fix:** put `role="list"` back, with a comment naming the Safari quirk and the test date.
-  **Takeaways:** ARIA that works around a browser quirk needs a comment, or it looks like a mistake. A fix for one browser has to be tested in *that* browser. "Works in screen reader X" isn't the same as "works".
+  - **WCAG:** 1.3.1 Info and Relationships (the list structure was lost in Safari)
+  - **Fix:** put `role="list"` back, with a comment naming the Safari quirk and the test date.
+  - **Takeaways:** ARIA that works around a browser quirk needs a comment, or it looks like a mistake. A fix for one browser has to be tested in *that* browser. "Works in screen reader X" isn't the same as "works".
 
 - **Tip:** Chrome DevTools' forced-colors emulation is not the same as a real Windows contrast theme. Chrome uses one fixed palette (black, white and yellow links), while Windows uses the user's theme (Night sky makes links purple). Emulation shows *whether* things survive, and a real theme shows *what they become*. Test both.
-  Screenshots: `screenshots/hub-forced-colors-*.png`
+  - Screenshots: `screenshots/hub-forced-colors-*.png`
 
 ## Day 01 · Cozy lamp toggle
 
 - **Mistake:** the AI put "Back to the calendar" at the top of the page, a common pattern. Screen readers then announced the way out before the page content, and the first Tab went to the link instead of the component.
-  **WCAG:** no failure, but it's poor reading order (related to 2.4.3 Focus Order and 1.3.2 Meaningful Sequence)
-  **Fix:** moved the link to a `<footer>` after `<main>`. As the `contentinfo` landmark, it's still easy to jump to. Changed in the template, so every page keeps the same navigation (3.2.3).
-  **Takeaway:** a "common pattern" isn't automatically the right reading order. Listen to the page from the top.
+  - **WCAG:** no failure, but it's poor reading order (related to 2.4.3 Focus Order and 1.3.2 Meaningful Sequence)
+  - **Fix:** moved the link to a `<footer>` after `<main>`. As the `contentinfo` landmark, it's still easy to jump to. Changed in the template, so every page keeps the same navigation (3.2.3).
+  - **Takeaway:** a "common pattern" isn't automatically the right reading order. Listen to the page from the top.
 
 - **Watch out (caught before shipping):** the lamp's warm glow lowers the contrast of anything on it. In dark mode, muted text drops to 3.50:1 and links to 2.85:1.
-  **WCAG:** 1.4.3 Contrast (Minimum)
-  **Fix:** only `--color-text-strong` goes on the glow, and the rule is documented in `tokens.css`.
-  **Takeaway:** a "lit" or hover state is a new background. Check contrast in every state, not just the default.
+  - **WCAG:** 1.4.3 Contrast (Minimum)
+  - **Fix:** only `--color-text-strong` goes on the glow, and the rule is documented in `tokens.css`.
+  - **Takeaway:** a "lit" or hover state is a new background. Check contrast in every state, not just the default.

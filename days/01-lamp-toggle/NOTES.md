@@ -25,11 +25,11 @@ A cozy lamp in a little room. Flip the switch, or click the lamp itself, and the
 
 ## What AI got wrong for accessibility
 - **Mistake:** the back link was the first thing on the page, so screen readers announced "Back to the calendar" before the page content.
-  **WCAG:** no failure, but it's poor reading order (related to 2.4.3 Focus Order and 1.3.2 Meaningful Sequence).
-  **Fix:** moved it to a `<footer>` after `<main>`. That footer is the `contentinfo` landmark, so it's still easy to jump to. Changed in the template too, to keep navigation consistent (3.2.3).
+  - **WCAG:** no failure, but it's poor reading order (related to 2.4.3 Focus Order and 1.3.2 Meaningful Sequence).
+  - **Fix:** moved it to a `<footer>` after `<main>`. That footer is the `contentinfo` landmark, so it's still easy to jump to. Changed in the template too, to keep navigation consistent (3.2.3).
 - **Watch out (caught before shipping):** the warm glow lowers contrast for anything on it. In dark mode, muted text drops to 3.50:1 and links to 2.85:1.
-  **WCAG:** 1.4.3 Contrast (Minimum).
-  **Fix:** only `--color-text-strong` goes inside the room (6.17:1 or better), and the rule is documented in `tokens.css`. The switch still passes on the glow, with 4.20:1 as the tightest pair, where 3:1 is needed.
+  - **WCAG:** 1.4.3 Contrast (Minimum).
+  - **Fix:** only `--color-text-strong` goes inside the room (6.17:1 or better), and the rule is documented in `tokens.css`. The switch still passes on the glow, with 4.20:1 as the tightest pair, where 3:1 is needed.
 
 ## Contrast (all four states)
 | Pair | Light | Dark |
