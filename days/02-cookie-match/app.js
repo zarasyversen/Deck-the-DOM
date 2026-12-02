@@ -1,5 +1,4 @@
 // Day 02: Cookie match
-// A classic deferred script, not an ES module, so this works from file://.
 (function () {
   'use strict';
 
