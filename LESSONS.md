@@ -41,3 +41,20 @@ This is a running list of accessibility mistakes AI made while building Deck the
   - **WCAG:** 1.4.3 Contrast (Minimum)
   - **Fix:** only `--color-text-strong` goes on the glow, and the rule is documented in `tokens.css`.
   - **Takeaway:** a "lit" or hover state is a new background. Check contrast in every state, not just the default.
+
+## Day 02 · Cookie match
+
+- **Mistake:** the intro said "Press the heart to like this profile", but the button had no visible text and was named "Like Ginger". A speech-input user saying "click heart" got nothing.
+  - **WCAG:** 1.3.3 Sensory Characteristics, related to 2.5.3 Label in Name
+  - **Fix:** a visible "Like" label on the button, and the intro says "Press Like to match". The name "Like Ginger" starts with the visible label.
+  - **Takeaway:** instructions should use the control's name, not its shape. An icon-only button makes that hard, and a visible label solves both.
+
+- **Mistake:** in forced colours, the liked heart used `Highlight` on the button's `ButtonFace`. Windows only guarantees that `Highlight` contrasts with `HighlightText`, so in some themes the filled heart could disappear. Chrome's emulation hid the problem.
+  - **WCAG:** 1.4.11 Non-text Contrast
+  - **Fix:** both states use `ButtonText`. The state is carried by shape (outline vs filled), so it doesn't need a colour change.
+  - **Takeaway:** use system colours only in the pairs they're designed for. Showing state by shape survives any theme.
+
+- **Mistake:** each list item started with a decorative emoji in `<span aria-hidden="true">`. VoiceOver + Safari skipped the whole list with VO+Right. VoiceOver + Chrome and NVDA + Chrome were fine.
+  - **WCAG:** 1.3.1 Info and Relationships
+  - **Fix:** the emoji moved to CSS, `li::before { content: attr(data-emoji) / ""; }`, with empty alt text.
+  - **Takeaways:** `aria-hidden` at the *start* of a list item can hide the item from VoiceOver + Safari. Emoji at the end, or in CSS, worked. Decorative icons belong in CSS with empty alt text. When something breaks, test one variable at a time: the AI's guess (the whitespace) was wrong.

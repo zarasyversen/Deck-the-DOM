@@ -126,6 +126,18 @@
   --color-lamp-bulb:    var(--warm-grey);
   --color-lamp-bulb-on: var(--saffron);
   --color-glow: color-mix(in srgb, var(--saffron) 60%, transparent);
+
+  /* Heart like button (text and icon), measured on --color-bg */
+  --color-heart:           var(--mauve-ink); /* 5.51 */
+  --color-heart-on:        var(--coral-ink); /* 5.24 */
+  --color-sparkle:         var(--saffron);   /* decorative */
+  --color-sparkle-outline: var(--saffron-ink);
+
+  /* Cookie photo (decorative) */
+  --color-photo-bg:     var(--pale-pink);
+  --color-cookie:       var(--saffron-ink);
+  --color-cookie-icing: var(--cream);
+  --color-cookie-candy: var(--coral);
 }
 
 /* ---- Layer 2: semantic colours, DARK ---------------------------------- */
@@ -179,6 +191,16 @@
     --color-lamp-bulb:    var(--slate);
     --color-lamp-bulb-on: var(--saffron);
     --color-glow: color-mix(in srgb, var(--saffron) 25%, transparent);
+
+    --color-heart:           var(--warm-grey); /* 7.89 on bg */
+    --color-heart-on:        var(--coral);     /* 6.02 on bg */
+    --color-sparkle:         var(--saffron);
+    --color-sparkle-outline: var(--saffron);
+
+    --color-photo-bg:     var(--slate);
+    --color-cookie:       var(--saffron-ink);
+    --color-cookie-icing: var(--linen);
+    --color-cookie-candy: var(--coral);
   }
 }
 
@@ -203,6 +225,16 @@
     --color-lamp-bulb:    Canvas;
     --color-lamp-bulb-on: Highlight;
     --color-glow: transparent;
+
+    --color-heart:           ButtonText;
+    --color-heart-on:        ButtonText;
+    --color-sparkle:         Highlight;
+    --color-sparkle-outline: Highlight;
+
+    --color-photo-bg:     Canvas;
+    --color-cookie:       Canvas;
+    --color-cookie-icing: CanvasText;
+    --color-cookie-candy: CanvasText;
   }
 }
 

@@ -1,0 +1,207 @@
+/* ==========================================================================
+   Day 02: Cookie match
+   Use semantic tokens only, such as var(--color-text) and var(--space-s).
+   No hex, rgb or hsl here. If you need a new colour, add it to
+   shared/tokens.css with its contrast ratio.
+   ========================================================================== */
+
+.day-main,
+.day-footer {
+  inline-size: min(100% - 2 * var(--space-s), 48rem);
+  margin-inline: auto;
+}
+
+.day-main {
+  padding-block: var(--space-xl) var(--space-l);
+}
+
+.day-footer {
+  padding-block: var(--space-m) var(--space-xl);
+  border-block-start: var(--border-width) dashed var(--color-border-soft);
+}
+
+.day-eyebrow {
+  color: var(--color-accent); /* 5.24 light, 6.02 dark */
+  font-size: var(--font-size-s);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.day-main h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+}
+
+.day-intro {
+  margin-block: var(--space-2xs) var(--space-l);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-l);
+}
+
+/* ---- Profile card ------------------------------------------------------ */
+.card {
+  display: grid;
+  gap: var(--space-xs);
+  max-inline-size: 22rem;
+  margin-inline: auto;
+  padding: var(--space-s) var(--space-s) var(--space-m);
+  border: var(--border-width) solid var(--color-border-soft);
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface);
+  box-shadow: 0 var(--space-2xs) var(--space-m) var(--color-shadow);
+}
+
+.card__photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin-block-end: var(--space-2xs);
+  border-radius: var(--radius-m);
+  background-color: var(--color-photo-bg);
+}
+
+.card__name {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+}
+
+.card__bio {
+  color: var(--color-text);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-3xs);
+  padding: 0;
+  list-style: none;
+  color: var(--color-text);
+}
+
+.facts li::before {
+  content: attr(data-emoji) / "";
+  margin-inline-end: var(--space-3xs);
+}
+
+.card__actions {
+  display: flex;
+  justify-content: center;
+  margin-block: var(--space-m) var(--space-2xs);
+}
+
+/* ---- Gingerbread illustration ----------------------------------------- */
+.cookie {
+  block-size: 88%;
+  inline-size: auto;
+}
+
+.cookie__body {
+  fill: var(--color-cookie);
+  stroke: var(--color-cookie-icing);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+  stroke-linejoin: round;
+}
+
+.cookie__icing-dot { fill: var(--color-cookie-icing); }
+
+.cookie__icing-line {
+  fill: none;
+  stroke: var(--color-cookie-icing);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.cookie__candy { fill: var(--color-cookie-candy); }
+
+/* ---- Heart toggle button ---------------------------------------------- */
+.heart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-block-size: 3.5rem;
+  padding-inline: var(--space-m) var(--space-l);
+  border: var(--border-width) solid var(--color-border-soft);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg);
+  color: var(--color-heart);
+  font-size: var(--font-size-l);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 var(--space-3xs) var(--space-xs) var(--color-shadow);
+  transition: scale var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .heart:hover { scale: 1.06; }
+}
+
+.heart:active { scale: 0.94; }
+
+.heart__art {
+  flex: none;
+  inline-size: 1.75em;
+  block-size: auto;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition:
+    fill var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+
+.heart[aria-pressed="true"] {
+  color: var(--color-heart-on);
+}
+
+.heart[aria-pressed="true"] .heart__art {
+  fill: currentColor;
+  animation: heart-pop var(--duration-slow) var(--ease-bounce);
+}
+
+@keyframes heart-pop {
+  from { scale: 0.6; }
+  to   { scale: 1; }
+}
+
+/* ---- Sparkles --------------------------------------------------------- */
+.heart__sparkles {
+  position: absolute;
+  inset-block-start: -50%;
+  inset-inline-start: -25%;
+  inline-size: 150%;
+  block-size: 200%;
+  max-inline-size: none; /* undo the svg cap in base.css */
+  overflow: visible;
+  pointer-events: none;
+}
+
+.heart__sparkles path {
+  fill: var(--color-sparkle);
+  stroke: var(--color-sparkle-outline);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  opacity: 0;
+  scale: 0.3;
+  translate: var(--from);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    scale var(--duration-slow) var(--ease-bounce),
+    translate var(--duration-slow) var(--ease-out);
+}
+
+.heart__sparkles path:nth-child(1) { --from: 38px 18px; }
+.heart__sparkles path:nth-child(2) { --from: -38px 22px; }
+.heart__sparkles path:nth-child(3) { --from: -40px -10px; }
+.heart__sparkles path:nth-child(4) { --from: 40px -14px; }
+.heart__sparkles path:nth-child(5) { --from: 0 -25px; }
+
+.heart[aria-pressed="true"] .heart__sparkles path {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+}

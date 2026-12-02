@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2 December: Cookie match · Deck the DOM</title>
+  <link rel="stylesheet" href="../../shared/tokens.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="day-main">
+    <p class="day-eyebrow"><time datetime="2026-12-02">2 December</time></p>
+    <h1>Cookie match</h1>
+    <p class="day-intro">Is Ginger your type? Press Like to match.</p>
+
+    <article class="card">
+      <div class="card__photo">
+        <svg class="cookie" viewBox="0 0 120 130" aria-hidden="true">
+          <path class="cookie__body" d="M60 8 a22 22 0 0 1 16 37 h22 a10 10 0 0 1 0 20 h-18 l8 50 a10 10 0 0 1 -19 5 l-9 -26 l-9 26 a10 10 0 0 1 -19 -5 l8 -50 h-18 a10 10 0 0 1 0 -20 h22 a22 22 0 0 1 16 -37 z"/>
+          <circle class="cookie__icing-dot" cx="52" cy="26" r="3"/>
+          <circle class="cookie__icing-dot" cx="68" cy="26" r="3"/>
+          <path class="cookie__icing-line" d="M52 35 q8 7 16 0"/>
+          <path class="cookie__icing-line" d="M92 49 v12 M28 49 v12"/>
+          <circle class="cookie__candy" cx="60" cy="60" r="4"/>
+          <circle class="cookie__candy" cx="60" cy="75" r="4"/>
+        </svg>
+      </div>
+
+      <h2 class="card__name">Ginger, 3 weeks</h2>
+      <p class="card__bio">Sweet, a little spicy. Will crumble for the right person.</p>
+
+      <!-- role="list" and the CSS emoji work around Safari + VoiceOver quirks (see NOTES.md) -->
+      <ul class="facts" role="list">
+        <li data-emoji="📍">2 km from the oven</li>
+        <li data-emoji="🥛">Loves: milk baths</li>
+        <li data-emoji="💞">Looking for: someone to dunk with</li>
+      </ul>
+
+      <div class="card__actions">
+        <button class="heart" type="button" aria-pressed="false" data-toggle-button>
+          <svg class="heart__art" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20.5s-7.4-4.5-9.4-9.1C1.2 8.2 3 4.6 6.5 4.2c2.1-.2 3.9.9 5.5 2.9 1.6-2 3.4-3.1 5.5-2.9 3.5.4 5.3 4 3.9 7.2-2 4.6-9.4 9.1-9.4 9.1z"/>
+          </svg>
+          <span>Like</span><span class="visually-hidden"> Ginger</span>
+          <svg class="heart__sparkles" viewBox="0 0 150 100" aria-hidden="true">
+            <path d="M12 11 Q12 20 21 20 Q12 20 12 29 Q12 20 3 20 Q12 20 12 11 Z"/>
+            <path d="M138 7 Q138 14 145 14 Q138 14 138 21 Q138 14 131 14 Q138 14 138 7 Z"/>
+            <path d="M142 58 Q142 66 149 66 Q142 66 142 74 Q142 66 135 66 Q142 66 142 58 Z"/>
+            <path d="M8 68 Q8 74 14 74 Q8 74 8 80 Q8 74 2 74 Q8 74 8 68 Z"/>
+            <path d="M75 87 Q75 92 80 92 Q75 92 75 97 Q75 92 70 92 Q75 92 75 87 Z"/>
+          </svg>
+        </button>
+      </div>
+    </article>
+  </main>
+  <!-- The back link comes after the content, so screen readers hear the build first.
+       Outside <main>, <footer> is the contentinfo landmark, so it is still easy to jump to. -->
+  <footer class="day-footer">
+    <a class="back-link" href="../../index.html"><span aria-hidden="true">←</span> Back to the calendar</a>
+  </footer>
+</body>
+</html>
