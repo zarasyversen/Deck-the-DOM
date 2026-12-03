@@ -1,7 +1,7 @@
 # Deck the DOM
 
 ## What this is
-My personal advent calendar of small builds. From 1 to 18 December 2026, I build one small, cute and accessible UI component on each build day, with Claude Code. Thursdays are customer days, so there are no builds on Thursdays.
+My personal advent calendar of small builds. From 1 to 18 December 2026, I build one small, cute and accessible UI component on each build day, with Claude Code. On Thursdays I only do a mini build.
 
 The goals:
 - Get confident building with AI.
@@ -14,7 +14,7 @@ The goals:
 - `shared/tokens.css` holds shared colours, fonts and spacing, so every build looks like part of the same family.
 - `shared/base.css` holds the shared reset, focus ring, `.visually-hidden`, `.skip-link` and `.back-link`. Every page loads `tokens.css`, then `base.css`, then its own `style.css`.
 - Every build page follows the template: the title is "1 December: Name · Deck the DOM", matching the hub door's link text, and a date eyebrow sits above the `h1`. The "Back to the calendar" link goes in a `<footer>` after `<main>`, so the content is heard first.
-- `days/_template/` is the starter for each build. Copy it to `days/NN-name/`, where NN is the **date** (Thursdays are skipped, so there is no `03`, `10` or `17`).
+- `days/_template/` is the starter for each build. Copy it to `days/NN-name/`, where NN is the **date**, for example `03-candy-cane-focus`.
 - `LESSONS.md` is a running list of accessibility mistakes AI made and how I fixed them.
 
 ## Tech
@@ -60,7 +60,7 @@ I'm a certified Web Accessibility Specialist and I test every build.
 2. Build it in one small step if possible.
 3. Tell me what to test: keyboard, screen reader, reduced motion, zoom.
 4. Help me write `NOTES.md` for the day: what we built, what you got wrong for accessibility, and how we fixed it. Add each lesson to `LESSONS.md` too.
-5. Link the build from its door in the hub: swap the door's `<div class="door__inner">` for `<a class="door__inner" href="days/NN-name/index.html">` and replace "Not open yet" with the build name.
+5. Link the build from its door in the hub: swap the door's `<div class="door__inner">` for `<a class="door__inner" href="days/NN-name/index.html">` and replace "Not open yet" with the build name. On Thursdays, start the label with "Mini: ".
 
 ## How to work with me
 - Plan first, then small steps.

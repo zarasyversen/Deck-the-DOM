@@ -1,0 +1,124 @@
+/* Day 03: Candy cane focus */
+
+/* ---- Candy cane ring --------------------------------------------------- */
+:root {
+  --candy-width: 0.375rem;
+  --candy-stripe-size: 0.3125rem;
+  --candy-gap: var(--border-width);
+  --candy-reach: calc(var(--focus-offset) + var(--candy-width));
+}
+
+:is(a, button, summary, .candy-wrap) {
+  --candy-radius: var(--radius-s);
+  --candy-border: 0px;
+  position: relative;
+  border-radius: var(--candy-radius);
+}
+
+:focus-visible {
+  outline-color: var(--color-candy-stripe);
+  outline-offset: calc(var(--candy-reach) + var(--candy-gap));
+}
+
+:is(a, button, summary):focus-visible::after,
+.candy-wrap:has(> input:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * (var(--candy-reach) + var(--candy-border)));
+  padding: var(--candy-width);
+  border-radius: calc(var(--candy-radius) + var(--candy-reach));
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-candy-stripe) 0 var(--candy-stripe-size),
+    var(--color-candy-cream) 0 calc(2 * var(--candy-stripe-size))
+  );
+  mask: linear-gradient(currentColor 0 0) content-box exclude,
+        linear-gradient(currentColor 0 0);
+  pointer-events: none;
+}
+
+/* ---- Demo controls ----------------------------------------------------- */
+.playground {
+  display: grid;
+  gap: var(--space-l);
+  justify-items: start;
+}
+
+.pill {
+  --candy-radius: var(--radius-pill);
+  --candy-border: var(--border-width);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-m);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--candy-radius);
+  background-color: var(--color-surface);
+  color: var(--color-link);
+  font-weight: 700;
+}
+
+.pill__icon {
+  flex: none;
+  inline-size: 1.1em;
+  block-size: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button.pill {
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.treat {
+  inline-size: min(100%, 24rem);
+}
+
+.treat summary {
+  --candy-radius: var(--radius-m);
+  --candy-border: var(--border-width);
+  min-block-size: 2.75rem;
+  padding: var(--space-2xs) var(--space-s);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--candy-radius);
+  background-color: var(--color-surface);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.treat p {
+  padding: var(--space-xs) var(--space-s) 0;
+}
+
+.wish {
+  display: grid;
+  gap: var(--space-s);
+  justify-items: start;
+  inline-size: min(100%, 24rem);
+}
+
+.wish label {
+  font-weight: 700;
+}
+
+.candy-wrap {
+  --candy-radius: var(--radius-s);
+  display: block;
+  inline-size: 100%;
+  margin-block-end: var(--space-2xs);
+}
+
+.candy-wrap input {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-xs);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--candy-radius);
+  background-color: var(--color-surface);
+}

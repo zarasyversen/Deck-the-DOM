@@ -58,3 +58,17 @@ This is a running list of accessibility mistakes AI made while building Deck the
   - **WCAG:** 1.3.1 Info and Relationships
   - **Fix:** the emoji moved to CSS, `li::before { content: attr(data-emoji) / ""; }`, with empty alt text.
   - **Takeaways:** `aria-hidden` at the *start* of a list item can hide the item from VoiceOver + Safari. Emoji at the end, or in CSS, worked. Decorative icons belong in CSS with empty alt text. When something breaks, test one variable at a time: the AI's guess (the whitespace) was wrong.
+
+## Day 03 · Candy cane focus (mini)
+
+- **Watch out (caught before shipping):** a two-tone focus ring has a light stripe that can vanish against a light page. The cream stripe was 1.09:1 on linen, so the ring would have had gaps in it.
+  - **WCAG:** 2.4.7 Focus Visible, 1.4.11 Non-text Contrast
+  - **Fix:** a solid outline edge in the stripe colour (5.24:1) around the stripes.
+  - **Takeaway:** in a patterned indicator, check each colour against the page, not just against each other. A solid edge makes the pattern decoration.
+
+- **Watch out (caught before shipping):** `<input>` (and other replaced elements) can't have `::before` or `::after`. A focus ring drawn only with a pseudo-element gives inputs no visible focus at all.
+  - **WCAG:** 2.4.7 Focus Visible
+  - **Fix:** a real `outline` on every control, and a wrapper with `:has(> input:focus-visible)` for the input's stripes.
+  - **Takeaway:** decorate focus with pseudo-elements, but always keep a real `outline` underneath.
+
+- **Tip:** forced colours drops gradient backgrounds. In Chrome's emulation and in Windows Night sky, the stripes disappeared and only the outline was left. An `outline` is the part of a focus indicator you can rely on in a contrast theme.

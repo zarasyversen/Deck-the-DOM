@@ -104,8 +104,6 @@
   --color-festive-3-text: var(--night);
   --color-festive-4-text: var(--night);
   --color-festive-5-text: var(--night);
-  --color-quiet-bg:       var(--warm-grey); /* resting states, e.g. Thursdays */
-  --color-quiet-text:     var(--night);     /* 7.89 on warm-grey             */
 
   /* Switch (1.4.11: boundary and thumb need 3:1) */
   --color-switch-track:     var(--linen);
@@ -138,6 +136,11 @@
   --color-cookie:       var(--saffron-ink);
   --color-cookie-icing: var(--cream);
   --color-cookie-candy: var(--coral);
+
+  /* Candy cane focus ring, on --color-bg. Stripe 5.24, cream 1.09 (FAILS
+     alone, so the ring gets a solid stripe-coloured edge). Stripe on cream 5.73. */
+  --color-candy-stripe: var(--coral-ink);
+  --color-candy-cream:  var(--cream);
 }
 
 /* ---- Layer 2: semantic colours, DARK ---------------------------------- */
@@ -172,8 +175,6 @@
     --color-festive-3-text: var(--sage);
     --color-festive-4-text: var(--sand);
     --color-festive-5-text: var(--dusty-rose);
-    --color-quiet-bg:       var(--night);
-    --color-quiet-text:     var(--warm-grey); /* 7.89 on night */
 
     --color-switch-track:     var(--night);
     --color-switch-border:    var(--warm-grey); /* 6.52 on surface           */
@@ -201,6 +202,10 @@
     --color-cookie:       var(--saffron-ink);
     --color-cookie-icing: var(--linen);
     --color-cookie-candy: var(--coral);
+
+    /* On --color-bg: stripe 6.02, cream 13.01. Stripe on cream only 2.16. */
+    --color-candy-stripe: var(--coral);
+    --color-candy-cream:  var(--linen);
   }
 }
 
@@ -235,6 +240,9 @@
     --color-cookie:       Canvas;
     --color-cookie-icing: CanvasText;
     --color-cookie-candy: CanvasText;
+
+    --color-candy-stripe: CanvasText;
+    --color-candy-cream:  Canvas;
   }
 }
 

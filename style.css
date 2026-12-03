@@ -68,12 +68,6 @@
 .door:nth-child(5n + 4) { --door-bg: var(--color-festive-4-bg); --door-text: var(--color-festive-4-text); }
 .door:nth-child(5n + 5) { --door-bg: var(--color-festive-5-bg); --door-text: var(--color-festive-5-text); }
 
-/* Doubled class to beat the :nth-child rules above (specificity 0,2,0) */
-.door.door--customer {
-  --door-bg: var(--color-quiet-bg);
-  --door-text: var(--color-quiet-text);
-}
-
 .door__inner {
   position: relative;
   display: flex;
@@ -98,12 +92,6 @@ div.door__inner {
     color-mix(in srgb, currentColor 14%, transparent) 44% 56%,
     transparent 56%
   );
-}
-
-.door--customer .door__inner {
-  border-style: dashed;
-  background-image: none;
-  box-shadow: none;
 }
 
 /* Number and label sit on a "gift tag" in the door's own fill. Without it,
