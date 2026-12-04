@@ -1,0 +1,140 @@
+/* Day 04: Snowfall */
+
+/* ---- Control ----------------------------------------------------------- */
+.snow-controls {
+  display: flex;
+  justify-content: center;
+  margin-block-end: var(--space-m);
+}
+
+.snow-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  cursor: pointer;
+}
+
+.snow-toggle__name {
+  color: var(--color-text-strong);
+  font-size: var(--font-size-l);
+  font-weight: 700;
+}
+
+/* ---- Window ------------------------------------------------------------ */
+.scene {
+  position: relative;
+  container-type: size;
+  aspect-ratio: 4 / 3;
+  max-inline-size: 36rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border: var(--space-2xs) solid var(--color-window-frame);
+  border-radius: var(--radius-l);
+  background-color: var(--color-sky);
+  box-shadow: 0 var(--space-2xs) var(--space-m) var(--color-shadow);
+  forced-color-adjust: none;
+}
+
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  background-color: var(--color-window-frame);
+}
+
+.scene::before {
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: var(--space-2xs);
+  translate: -50% 0;
+}
+
+.scene::after {
+  inset-inline: 0;
+  inset-block-start: 42%;
+  block-size: var(--space-2xs);
+}
+
+/* ---- Landscape --------------------------------------------------------- */
+.landscape {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.landscape__trees {
+  fill: var(--color-tree);
+}
+
+.landscape__hill-back,
+.landscape__hill-front {
+  stroke: var(--color-scene-edge);
+  stroke-width: 2;
+}
+
+.landscape__hill-back  { fill: var(--color-hill-back); }
+.landscape__hill-front { fill: var(--color-hill-front); }
+
+/* ---- Snow -------------------------------------------------------------- */
+.snow {
+  position: absolute;
+  inset: 0;
+}
+
+.flake {
+  --size: 2cqi;
+  --fall: 12s;
+  --sway: 3s;
+  --drift: 2cqi;
+
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--x);
+  inline-size: var(--size);
+  block-size: var(--size);
+  border-radius: 50%;
+  background-color: var(--color-snow);
+  animation:
+    fall var(--fall) linear infinite,
+    sway var(--sway) ease-in-out infinite alternate;
+  animation-delay:
+    calc(var(--fall) * var(--offset) * -1),
+    calc(var(--sway) * var(--offset) * -1);
+  animation-play-state: paused;
+}
+
+.flake:nth-child(3n + 1) { --fall: 9s; }
+.flake:nth-child(3n + 2) { --fall: 15s; }
+
+.flake:nth-child(4n + 1) { --size: 1.5cqi; }
+.flake:nth-child(4n + 2) { --size: 2.5cqi; }
+.flake:nth-child(4n + 3) { --size: 1.25cqi; }
+
+.flake:nth-child(2n) {
+  --sway: 4s;
+  --drift: -2.5cqi;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .day-main:has(.switch:checked) .flake {
+    animation-play-state: running;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-controls {
+    display: none;
+  }
+}
+
+@keyframes fall {
+  from { translate: 0 -100%; }
+  to   { translate: 0 100cqb; }
+}
+
+@keyframes sway {
+  from { transform: translateX(calc(var(--drift) * -1)); }
+  to   { transform: translateX(var(--drift)); }
+}

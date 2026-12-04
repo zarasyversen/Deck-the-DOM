@@ -151,6 +151,56 @@ a:hover {
   font-weight: 600;
 }
 
+/* ---- Switch: <input type="checkbox" role="switch" class="switch"> ---- */
+.switch {
+  --switch-w: 3.25rem;
+  --switch-h: 1.875rem;
+  --switch-pad: 0.1875rem;
+  --thumb: calc(var(--switch-h) - 2 * var(--border-width) - 2 * var(--switch-pad));
+
+  appearance: none;
+  position: relative;
+  flex: none;
+  inline-size: var(--switch-w);
+  block-size: var(--switch-h);
+  margin: 0;
+  border: var(--border-width) solid var(--color-switch-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-switch-track);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+.switch::before {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--switch-pad);
+  inset-inline-start: var(--switch-pad);
+  inline-size: var(--thumb);
+  block-size: var(--thumb);
+  border-radius: 50%;
+  background-color: var(--color-switch-thumb);
+  transition:
+    translate var(--duration-base) var(--ease-bounce),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.switch:checked {
+  border-color: var(--color-switch-border-on);
+  background-color: var(--color-switch-track-on);
+}
+
+.switch:checked::before {
+  translate: calc(var(--switch-w) - var(--switch-h)) 0;
+  background-color: var(--color-switch-thumb-on);
+}
+
+.switch:checked:dir(rtl)::before {
+  translate: calc(-1 * (var(--switch-w) - var(--switch-h))) 0;
+}
+
 /* ---- Motion ------------------------------------------------------------ */
 @media (prefers-reduced-motion: no-preference) {
   html {

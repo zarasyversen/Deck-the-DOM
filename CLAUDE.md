@@ -12,7 +12,7 @@ The goals:
 - `index.html`, `style.css` and `app.js` make up the hub: an advent calendar page where each door links to that day's build.
 - `days/01-lamp-toggle/`, `days/02-cookie-match/` and so on: one folder per build, each with its own `index.html`, `style.css` and `NOTES.md`, plus an `app.js` only when the build needs JavaScript.
 - `shared/tokens.css` holds shared colours, fonts and spacing, so every build looks like part of the same family.
-- `shared/base.css` holds the shared reset, focus ring, `.visually-hidden`, `.skip-link` and `.back-link`. Every page loads `tokens.css`, then `base.css`, then its own `style.css`.
+- `shared/base.css` holds the shared reset, focus ring, `.visually-hidden`, `.skip-link`, `.back-link` and the `.switch` component (`<input type="checkbox" role="switch" class="switch">`). Every page loads `tokens.css`, then `base.css`, then its own `style.css`.
 - Every build page follows the template: the title is "1 December: Name · Deck the DOM", matching the hub door's link text, and a date eyebrow sits above the `h1`. The "Back to the calendar" link goes in a `<footer>` after `<main>`, so the content is heard first.
 - `days/_template/` is the starter for each build. Copy it to `days/NN-name/`, where NN is the **date**, for example `03-candy-cane-focus`.
 - `LESSONS.md` is a running list of accessibility mistakes AI made and how I fixed them.

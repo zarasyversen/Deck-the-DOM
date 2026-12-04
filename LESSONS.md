@@ -72,3 +72,29 @@ This is a running list of accessibility mistakes AI made while building Deck the
   - **Takeaway:** decorate focus with pseudo-elements, but always keep a real `outline` underneath.
 
 - **Tip:** forced colours drops gradient backgrounds. In Chrome's emulation and in Windows Night sky, the stripes disappeared and only the outline was left. An `outline` is the part of a focus indicator you can rely on in a contrast theme.
+
+## Day 04 · Snowfall
+
+- **Mistake:** the AI recommended a pause button whose label changes ("Stop the snow" ↔ "Let it snow"), the APG carousel pattern, and assumed the new name would be announced. VoiceOver + Chrome announced it. VoiceOver + Safari and NVDA + Chrome said nothing.
+  - **WCAG:** technically no failure, because the name change is exposed (4.1.2 Name, Role, Value). But the user presses the button and hears nothing.
+  - **Fix:** a `role="switch"` checkbox with the fixed label "Let it snow". On/off state changes are announced reliably, even while the control has focus.
+  - **Takeaways:** screen readers rarely re-read the name of an element that already has focus. To show a change, change the *state* (checked, pressed), not the name. An APG pattern isn't proof that screen readers support it.
+
+- **Mistake:** reduced motion was handled with a `matchMedia` listener in JavaScript. With JS off, turning on reduced motion while the snow was falling didn't stop it.
+  - **WCAG:** no AA failure (the switch could still stop the snow, 2.2.2), but `prefers-reduced-motion` wasn't respected.
+  - **Fix:** a `prefers-reduced-motion` media query in CSS. Media queries update live, so no script is needed.
+  - **Takeaway:** if CSS can react to a user preference, let CSS do it. JavaScript is one more thing that can fail.
+
+- **Watch out (caught before shipping):** our tokens drop `--duration-*` to 0.01 ms under reduced motion. That's fine for transitions, but an *infinite* animation using those tokens would loop thousands of times a second and could look like flashing.
+  - **WCAG:** 2.3.1 Three Flashes or Below Threshold (risk)
+  - **Fix:** looping animations get their own durations, not the tokens, and are paused under reduced motion instead.
+  - **Takeaway:** a global "make everything instant" rule is only safe for animations that run once.
+
+- **Watch out (caught before shipping):** forced colours replaces `background-color` with `Canvas`, so flakes drawn as coloured `<span>`s would have disappeared.
+  - **WCAG:** none (decorative), but the scene would have been empty.
+  - **Fix:** `forced-color-adjust: none` on the scene, with its tokens mapped to system colours (`CanvasText` snow on a `Canvas` sky).
+  - **Takeaway:** anything drawn with `background-color` vanishes in forced colours. Opt out on purpose, and use system colours.
+
+- **Tip:** to freeze an animation in a natural-looking state under reduced motion, pause it (`animation-play-state: paused`) instead of removing it. Removing the animation sends every element back to its starting position. With negative `animation-delay`s, each paused element sits at a different point in its animation.
+
+- **Tip:** if a control can't do anything under reduced motion, hide it rather than leave a switch that says "on" while nothing moves. Then check that the page text doesn't mention the missing control.

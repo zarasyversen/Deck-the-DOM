@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4 December: Snowfall · Deck the DOM</title>
+  <link rel="stylesheet" href="../../shared/tokens.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="day-main">
+    <p class="day-eyebrow"><time datetime="2026-12-04">4 December</time></p>
+    <h1>Snowfall</h1>
+    <p class="day-intro">The sky outside the window is full of snow.</p>
+
+    <div class="snow-controls">
+      <label class="snow-toggle">
+        <span class="snow-toggle__name">Let it snow</span>
+        <input class="switch" type="checkbox" role="switch">
+      </label>
+    </div>
+
+    <div class="scene" aria-hidden="true">
+      <div class="snow">
+        <span class="flake" style="--x: 3%; --offset: 0.12"></span>
+        <span class="flake" style="--x: 8%; --offset: 0.67"></span>
+        <span class="flake" style="--x: 13%; --offset: 0.35"></span>
+        <span class="flake" style="--x: 18%; --offset: 0.88"></span>
+        <span class="flake" style="--x: 22%; --offset: 0.05"></span>
+        <span class="flake" style="--x: 27%; --offset: 0.51"></span>
+        <span class="flake" style="--x: 31%; --offset: 0.79"></span>
+        <span class="flake" style="--x: 36%; --offset: 0.24"></span>
+        <span class="flake" style="--x: 40%; --offset: 0.93"></span>
+        <span class="flake" style="--x: 45%; --offset: 0.42"></span>
+        <span class="flake" style="--x: 49%; --offset: 0.16"></span>
+        <span class="flake" style="--x: 53%; --offset: 0.71"></span>
+        <span class="flake" style="--x: 57%; --offset: 0.33"></span>
+        <span class="flake" style="--x: 62%; --offset: 0.58"></span>
+        <span class="flake" style="--x: 66%; --offset: 0.02"></span>
+        <span class="flake" style="--x: 70%; --offset: 0.84"></span>
+        <span class="flake" style="--x: 74%; --offset: 0.47"></span>
+        <span class="flake" style="--x: 78%; --offset: 0.19"></span>
+        <span class="flake" style="--x: 82%; --offset: 0.63"></span>
+        <span class="flake" style="--x: 86%; --offset: 0.97"></span>
+        <span class="flake" style="--x: 90%; --offset: 0.28"></span>
+        <span class="flake" style="--x: 94%; --offset: 0.55"></span>
+        <span class="flake" style="--x: 97%; --offset: 0.09"></span>
+        <span class="flake" style="--x: 60%; --offset: 0.74"></span>
+      </div>
+
+      <svg class="landscape" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice">
+        <g class="landscape__trees">
+          <path d="M70 150 L52 182 H62 L46 208 H94 L78 182 H88 Z"/>
+          <rect x="66" y="200" width="8" height="30"/>
+          <path d="M100 172 L88 192 H94 L84 210 H116 L106 192 H112 Z"/>
+          <rect x="97" y="205" width="6" height="25"/>
+          <path d="M325 148 L307 180 H317 L301 206 H349 L333 180 H343 Z"/>
+          <rect x="321" y="200" width="8" height="35"/>
+        </g>
+        <path class="landscape__hill-back" d="M0 225 Q90 185 190 210 T400 200 V300 H0 Z"/>
+        <path class="landscape__hill-front" d="M0 265 Q130 228 250 258 T400 250 V300 H0 Z"/>
+      </svg>
+    </div>
+  </main>
+  <footer class="day-footer">
+    <a class="back-link" href="../../index.html"><span aria-hidden="true">←</span> Back to the calendar</a>
+  </footer>
+</body>
+</html>

@@ -141,6 +141,16 @@
      alone, so the ring gets a solid stripe-coloured edge). Stripe on cream 5.73. */
   --color-candy-stripe: var(--coral-ink);
   --color-candy-cream:  var(--cream);
+
+  /* Snowfall window (decorative). Snow 6.03 on sky. Back hill 4.28 on sky.
+     Trees 4.78 on back hill, 6.73 on front hill. Frame 3.13 on sky. */
+  --color-sky:          var(--mauve-ink);
+  --color-snow:         var(--cream);
+  --color-window-frame: var(--dusty-rose);
+  --color-hill-back:    var(--sand);
+  --color-hill-front:   var(--cream);
+  --color-tree:         var(--sage-ink);
+  --color-scene-edge:   transparent;
 }
 
 /* ---- Layer 2: semantic colours, DARK ---------------------------------- */
@@ -206,6 +216,15 @@
     /* On --color-bg: stripe 6.02, cream 13.01. Stripe on cream only 2.16. */
     --color-candy-stripe: var(--coral);
     --color-candy-cream:  var(--linen);
+
+    /* Snow 7.68 on sky. Frame 7.89 on --color-bg. Back hill 3.03 and
+       front hill 5.96 on sky. Trees 5.14 on back hill. */
+    --color-sky:          var(--slate);
+    --color-snow:         var(--linen);
+    --color-window-frame: var(--warm-grey);
+    --color-hill-back:    var(--mauve);
+    --color-hill-front:   var(--sand);
+    --color-tree:         var(--night);
   }
 }
 
@@ -243,6 +262,14 @@
 
     --color-candy-stripe: CanvasText;
     --color-candy-cream:  Canvas;
+
+    --color-sky:          Canvas;
+    --color-snow:         CanvasText;
+    --color-window-frame: CanvasText;
+    --color-hill-back:    Canvas;
+    --color-hill-front:   Canvas;
+    --color-tree:         CanvasText;
+    --color-scene-edge:   CanvasText;
   }
 }
 
