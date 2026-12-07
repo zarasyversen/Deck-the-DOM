@@ -151,6 +151,18 @@
   --color-hill-front:   var(--cream);
   --color-tree:         var(--sage-ink);
   --color-scene-edge:   transparent;
+
+  /* Gingerbread toggletip. Cream text 5.61 on gingerbread. Edge 5.13 on bg,
+     5.61 on surface. Info button 5.61 on surface. Icing is decorative. */
+  --color-gingerbread:      var(--saffron-ink);
+  --color-gingerbread-text: var(--cream);
+  --color-gingerbread-edge: var(--saffron-ink);
+  --color-icing:            var(--cream);
+  --color-toggletip-button: var(--saffron-ink);
+
+  /* Tooltip. Text 8.39 on tooltip-bg, tooltip-bg 8.39 on surface. */
+  --color-tooltip-bg:   var(--slate);
+  --color-tooltip-text: var(--cream);
 }
 
 /* ---- Layer 2: semantic colours, DARK ---------------------------------- */
@@ -225,6 +237,18 @@
     --color-hill-back:    var(--mauve);
     --color-hill-front:   var(--sand);
     --color-tree:         var(--night);
+
+    /* Linen text 5.13 on gingerbread. Gingerbread is only 2.54 on bg, so the
+       edge is saffron: 8.86 on bg, 7.31 on surface. Info button 7.31 on surface. */
+    --color-gingerbread:      var(--saffron-ink);
+    --color-gingerbread-text: var(--linen);
+    --color-gingerbread-edge: var(--saffron);
+    --color-icing:            var(--linen);
+    --color-toggletip-button: var(--saffron);
+
+    /* Text 13.01 on tooltip-bg, tooltip-bg 10.75 on surface. */
+    --color-tooltip-bg:   var(--linen);
+    --color-tooltip-text: var(--night);
   }
 }
 
@@ -270,6 +294,15 @@
     --color-hill-front:   Canvas;
     --color-tree:         CanvasText;
     --color-scene-edge:   CanvasText;
+
+    --color-gingerbread:      Canvas;
+    --color-gingerbread-text: CanvasText;
+    --color-gingerbread-edge: CanvasText;
+    --color-icing:            CanvasText;
+    --color-toggletip-button: ButtonText;
+
+    --color-tooltip-bg:   Canvas;
+    --color-tooltip-text: CanvasText;
   }
 }
 

@@ -98,3 +98,22 @@ This is a running list of accessibility mistakes AI made while building Deck the
 - **Tip:** to freeze an animation in a natural-looking state under reduced motion, pause it (`animation-play-state: paused`) instead of removing it. Removing the animation sends every element back to its starting position. With negative `animation-delay`s, each paused element sits at a different point in its animation.
 
 - **Tip:** if a control can't do anything under reduced motion, hide it rather than leave a switch that says "on" while nothing moves. Then check that the page text doesn't mention the missing control.
+
+## Day 07 · Gingerbread toggletip
+
+- **Mistake:** the AI suggested Swedish words for the hub's weekend labels (pepparkakor, glögg, lussekatter) on a `lang="en"` page without marking their language. Screen readers read them with English pronunciation. The AI noticed after the edit, but only offered the fix as optional.
+  - **WCAG:** 3.1.2 Language of Parts
+  - **Fix:** `<span lang="sv">` around each Swedish word. VoiceOver and NVDA switch to a Swedish voice for them.
+  - **Takeaway:** when the AI writes copy, check it for words in other languages, too. Words that aren't everyday English need `lang`, and a fix for a WCAG failure is required, not optional.
+
+- **Watch out (caught before shipping):** anchor positioning with `position-area: block-end span-inline-end` only gave the toggletip the space between its button and the edge of the screen. At 320 px the bubble shrank into a thin column. The flip fallbacks never kicked in, because the bubble shrank to fit instead of overflowing.
+  - **WCAG:** 1.4.10 Reflow
+  - **Fix:** a fixed width, `min(18rem, 100vw - 2rem)`, with the horizontal position clamped to the viewport using `clamp()` around `anchor(start)`, and `flip-block` for vertical room.
+  - **Takeaway:** fallback positions only kick in when something overflows. A box that can shrink will shrink first, so test anchored popups at 320 px.
+
+- **Tip:** a native popover (`popovertarget`) doesn't announce its content when it opens. VoiceOver (Safari and Chrome) and NVDA + Chrome only say "expanded". That's normal disclosure behaviour, the same as `<details>`, so it's fine as long as the content comes right after the button in the DOM. The next VO+Right or Down arrow reads it, and Esc returns focus to the button ("collapsed"). Weigh a live region that reads the content out against double reading and unreliable support.
+
+- **Tip:** a tooltip needs `visibility: hidden` when it's hidden, not just `opacity: 0`, or the invisible tooltip still catches the pointer. A transparent `::before` strip bridges the gap to the button, so the pointer can move onto the tooltip (1.4.13 Hoverable).
+
+- **Tip:** VoiceOver on a Mac set to Swedish (Swedish default voice, "Detect languages" on) respects `lang` on an element but not reliably on the page. In a test page, the `<span lang="sv">` word was always Swedish, while the page's `lang="en"` lost to VoiceOver's own guessing. Short or ambiguous chunks ("Second paragraph.", "150 g butter", headings) came out in Swedish, and long sentences in English. The result changed between reading on its own and stepping with VO+Right, because those split the text differently. With "Detect languages" off, VoiceOver ignored `lang` completely. NVDA got it right with either default voice. With a Swedish default it read the page in English and the `lang="sv"` words in Swedish. Its own announcements ("button", "list") stayed in English, because NVDA's interface language follows Windows, which is in English. My guess is that VoiceOver gets confused when the system language and the page language differ, but I haven't proven that.
+  - **Takeaways:** a screen reader whose default voice already matches the page language can't tell you whether it respects the page's `lang`. Test with a default voice in another language. On a Swedish Mac, VoiceOver's voice switching isn't a reliable test of `lang="en"`, so use NVDA to check `lang`.

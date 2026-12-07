@@ -1,0 +1,154 @@
+/* Day 07: Gingerbread toggletip */
+
+/* ---- Recipe card ------------------------------------------------------- */
+.recipe {
+  padding: var(--space-m);
+  border: var(--border-width) dashed var(--color-border-soft);
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface);
+}
+
+.recipe__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin-block-end: var(--space-2xs);
+}
+
+.recipe h2 {
+  font-size: var(--font-size-xl);
+}
+
+.recipe h3 {
+  margin-block: var(--space-m) var(--space-2xs);
+  font-size: var(--font-size-l);
+}
+
+.recipe__list {
+  display: grid;
+  gap: var(--space-2xs);
+  padding-inline-start: var(--space-m);
+}
+
+/* ---- Tooltip ----------------------------------------------------------- */
+.tooltip-wrap {
+  position: relative;
+  flex: none;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background-color: var(--color-bg);
+}
+
+.tooltip {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-2xs));
+  inset-inline-end: 0;
+  z-index: 1;
+  padding: var(--space-3xs) var(--space-2xs);
+  border: 1px solid transparent; /* becomes visible in forced colours */
+  border-radius: var(--radius-s);
+  background-color: var(--color-tooltip-bg);
+  color: var(--color-tooltip-text);
+  font-size: var(--font-size-s);
+  font-weight: 600;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    visibility var(--duration-fast);
+}
+
+.tooltip::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: calc(var(--space-2xs) + 1px);
+}
+
+.tooltip-wrap:is(:hover, :has(:focus-visible)):not(.is-dismissed) .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* ---- Toggletip button -------------------------------------------------- */
+.toggletip-button {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0;
+  margin-inline-start: var(--space-3xs);
+  border: var(--border-width) solid currentColor;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-toggletip-button);
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.toggletip-button svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+#tip-syrup { position-anchor: --syrup; }
+[popovertarget="tip-syrup"] { anchor-name: --syrup; }
+#tip-rest { position-anchor: --rest; }
+[popovertarget="tip-rest"] { anchor-name: --rest; }
+
+/* ---- Toggletip bubble: an iced gingerbread biscuit --------------------- */
+.toggletip {
+  --tip-width: min(18rem, 100vw - 2 * var(--space-s));
+  inline-size: var(--tip-width);
+  padding: var(--space-s);
+  border: var(--border-width) solid var(--color-gingerbread-edge);
+  border-radius: var(--radius-l);
+  background-color: var(--color-gingerbread);
+  color: var(--color-gingerbread-text);
+  outline: var(--border-width) dashed var(--color-icing);
+  outline-offset: calc(-1 * var(--space-2xs));
+  box-shadow: 0 0.25rem 0 var(--color-shadow);
+  font-size: var(--font-size-s);
+}
+
+@supports (anchor-name: --a) {
+  .toggletip {
+    inset: auto;
+    margin: 0;
+    inset-block-start: calc(anchor(end) + var(--space-2xs));
+    inset-inline-start: clamp(var(--space-s), anchor(start), 100vw - var(--space-s) - var(--tip-width));
+    position-try-fallbacks: flip-block;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toggletip:popover-open {
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      scale var(--duration-base) var(--ease-bounce);
+  }
+
+  @starting-style {
+    .toggletip:popover-open {
+      opacity: 0;
+      scale: 0.85;
+    }
+  }
+}
