@@ -1,7 +1,7 @@
 # Deck the DOM
 
 ## What this is
-My personal advent calendar of small builds. From 1 to 18 December 2026, I build one small, cute and accessible UI component on each build day, with Claude Code. On Thursdays I only do a mini build.
+My personal advent calendar of small builds. From 1 to 18 December 2026, I build one small, cute and accessible UI component on each build day, with Claude Code. On Thursdays I only do a mini build. Weekends are away from the keyboard: their doors aren't links, and their labels start with "Weekend: " followed by something cozy.
 
 The goals:
 - Get confident building with AI.
