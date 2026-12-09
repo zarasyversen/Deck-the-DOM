@@ -29,7 +29,6 @@
   line-height: var(--line-height-tight);
   list-style: none;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
   transition: background-color var(--duration-fast) var(--ease-out);
 }
 

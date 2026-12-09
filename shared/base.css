@@ -18,6 +18,7 @@ html {
   color-scheme: light dark; /* native controls and scrollbars follow the theme */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent; /* inherited; forced colours still shows it */
 }
 
 body {

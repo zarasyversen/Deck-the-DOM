@@ -31,7 +31,7 @@ Choices the AI proposed that I accepted as they were.
 Anything I changed or pushed back on, in any area: accessibility, JS, CSS, design, scope or workflow.
 | Area | AI did | I changed it to | Why |
 |---|---|---|---|
-| CSS, touch | Left Chrome's default tap highlight, and the hover background applied on touch too | `-webkit-tap-highlight-color: transparent` on the question, and hover only inside `@media (hover: hover)` | Tapping a question gave a harsh flash, and a hover background can stick after a tap |
+| CSS, touch | Left Chrome's default tap highlight, and the hover background applied on touch too | `-webkit-tap-highlight-color: transparent` (later moved to `shared/base.css` for every page), and hover only inside `@media (hover: hover)` | Tapping a question gave a harsh flash, and a hover background can stick after a tap |
 | CSS, forced colours | Assumed `transparent` would remove the tap highlight everywhere | Left the flash in forced colours on purpose | Forced colours overrides the tap highlight. Removing it would need `forced-color-adjust: none`, and we'd own every colour on the question. The hub doors and day 3 flash too, so it's the browser. |
 
 ## What AI got wrong for accessibility
