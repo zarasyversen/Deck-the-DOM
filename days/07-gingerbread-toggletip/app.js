@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const wrap = document.querySelector('.tooltip-wrap');
+  const wrap = document.querySelector('[data-tooltip]');
   const button = wrap.querySelector('button');
 
   button.addEventListener('click', () => window.print());

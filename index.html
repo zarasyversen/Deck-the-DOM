@@ -32,7 +32,7 @@
     <!-- role="list" looks redundant, but it is needed: Safari + VoiceOver drops
          list semantics when CSS sets list-style: none. Tested 1 Dec 2026:
          without it, NVDA and Narrator (Chrome) still say "list", Safari does not. -->
-    <ol class="calendar" role="list">
+    <ol class="calendar" role="list" data-calendar>
       <li class="door">
         <a class="door__inner" href="days/01-lamp-toggle/index.html">
           <time class="door__date" datetime="2026-12-01"><span class="door__num">1</span><span class="visually-hidden"> December:</span></time>

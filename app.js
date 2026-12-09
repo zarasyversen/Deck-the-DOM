@@ -9,11 +9,12 @@
   const pad = (n) => String(n).padStart(2, '0');
   const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 
-  const time = document.querySelector(`.door time[datetime="${today}"]`);
+  const calendar = document.querySelector('[data-calendar]');
+  const time = calendar.querySelector(`time[datetime="${today}"]`);
   if (!time) return;
 
-  const door = time.closest('.door');
-  const inner = door.querySelector('.door__inner');
+  const door = time.closest('li');
+  const inner = time.parentElement;
 
   const badge = document.createElement('span');
   badge.className = 'door__today';
