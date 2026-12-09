@@ -12,13 +12,14 @@ Choices I made, including picking between options the AI offered.
 - Several questions can be open at once (no `name` attribute), so you can compare two answers, and nothing closes on its own.
 - No headings inside `<summary>`: a button's children are presentational, so a heading role there is lost or announced inconsistently.
 - No "Open all" button and no open animation.
+- A Wikipedia link in each card of the TV question, to check that links inside a closed `<details>` are hidden from everyone without `aria-hidden`.
 
 ### The AI's (I agreed)
 Choices the AI proposed that I accepted as they were.
 - Every Swedish word has `lang="sv"` and every Dutch word has `lang="nl"`, including names like Sinterklaas and Kalle Anka. Proper names are an exception in 3.1.2, but marking them gives a better pronunciation. Foreign terms use `<i>`, the HTML element for a term from another language.
 - The default triangle is replaced with a chevron drawn with CSS borders, so it survives forced colours. It rotates with the duration tokens, which are safe here because the turn only runs once.
 - The focus ring sits inside the summary (negative `outline-offset`), so it doesn't collide with the item's border.
-- Existing tokens only: festive 1 (Sweden) and festive 2 (the Netherlands) for the cards. Chevron (`--color-accent`) on the surface: 5.73 light, 4.97 dark. Card text: 8.86 and 10.11 light, 7.31 and 8.35 dark.
+- Existing tokens only: festive 1 (Sweden) and festive 2 (the Netherlands) for the cards. Chevron (`--color-accent`) on the surface: 5.73 light, 4.97 dark. Card text: 8.86 and 10.11 light, 7.31 and 8.35 dark. Links in the cards use the card's text colour with the underline, because `--color-link` is only 3.57 on the Swedish card and 4.07 on the Dutch one. The focus ring is 3.57 and 4.07 on the cards in light mode and 7.31 in dark.
 
 ## What testing showed
 - **VoiceOver doesn't say "button" for `<summary>` on a Mac.** Safari says "hopfälld, översikt" (collapsed, summary). Chrome says "grupp" for the `<details>` and "expanderingstriangel" (disclosure triangle) for the summary. The triangle is macOS's role name, not our chevron. Day 3's `<details>`, which keeps the default marker, sounds the same, so our CSS doesn't cause it.

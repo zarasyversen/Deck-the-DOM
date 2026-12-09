@@ -103,3 +103,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+.faq__country a {
+  color: inherit;
+}

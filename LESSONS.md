@@ -144,3 +144,6 @@ This is a running list of accessibility mistakes AI made while building Deck the
   - **Takeaway:** install a voice for every language you mark up, or you can't test 3.1.2 Language of Parts.
 
 - **Tip:** find in page (Cmd/Ctrl+F) finds text inside closed `<details>` and opens it. That's a big plus over hiding content with `display: none`.
+
+- **My question:** should a link inside a closed `<details>` get `aria-hidden="true"`? No. A closed `<details>` doesn't render its content, so the link is already gone from the screen, the tab order and the accessibility tree, and it all comes back when the question opens. `aria-hidden` would need JavaScript to remove it again, and if that fails you get a focusable link that screen readers can't see (4.1.2 Name, Role, Value). Tested with a Wikipedia link in each card of the TV question.
+  - **Takeaway:** this is a strong reason to use `<details>` instead of a custom collapse. The browser keeps visibility, focus and the accessibility tree in sync for free, while a custom collapse has to get all three right in JavaScript.
