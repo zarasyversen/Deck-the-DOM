@@ -1,0 +1,106 @@
+/* Day 09: Christmas traditions FAQ */
+
+/* ---- Accordion --------------------------------------------------------- */
+.faq {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.faq__item {
+  --item-radius: var(--radius-l);
+
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--item-radius);
+  background-color: var(--color-surface);
+}
+
+/* ---- Question (summary) ------------------------------------------------ */
+.faq__question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-s);
+  min-block-size: 2.75rem;
+  padding: var(--space-s) var(--space-m);
+  border-radius: calc(var(--item-radius) - var(--border-width));
+  color: var(--color-text-strong);
+  font-size: var(--font-size-l);
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+/* Safari still draws its own marker without this */
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__question::after {
+  content: "";
+  flex: none;
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  margin-block-start: -0.3em;
+  border-inline-end: calc(var(--border-width) * 1.5) solid var(--color-accent);
+  border-block-end: calc(var(--border-width) * 1.5) solid var(--color-accent);
+  rotate: 45deg;
+  transition:
+    rotate var(--duration-base) var(--ease-bounce),
+    margin var(--duration-base) var(--ease-out);
+}
+
+.faq__item[open] > .faq__question::after {
+  margin-block-start: 0.3em;
+  rotate: 225deg;
+}
+
+@media (hover: hover) {
+  .faq__question:hover {
+    background-color: var(--color-bg);
+  }
+}
+
+.faq__question:focus-visible {
+  outline-offset: calc(-2 * var(--focus-width));
+}
+
+.faq__item[open] > .faq__question {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* ---- Answer ------------------------------------------------------------ */
+.faq__answer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-m) var(--space-m);
+  border-block-start: var(--border-width) dashed var(--color-border-soft);
+}
+
+.faq__country {
+  padding: var(--space-s);
+  border: var(--border-width) dashed var(--color-border-soft);
+  border-radius: var(--radius-m);
+}
+
+.faq__country--sweden {
+  background-color: var(--color-festive-1-bg);
+  color: var(--color-festive-1-text);
+}
+
+.faq__country--netherlands {
+  background-color: var(--color-festive-2-bg);
+  color: var(--color-festive-2-text);
+}
+
+.faq__country-name {
+  margin-block-end: var(--space-3xs);
+  font-size: var(--font-size-s);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

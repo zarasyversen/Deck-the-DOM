@@ -130,3 +130,17 @@ This is a running list of accessibility mistakes AI made while building Deck the
 - **Tip:** a native `<progress>` makes sounds. VoiceOver plays a ticking sound while it's in the VO cursor. NVDA beeps by default ("Progress bar output: Beep") for any progress bar in the window, with or without focus, and the pitch rises with the value. It's the user's setting, so don't hide the bar to silence it. It isn't a 1.4.2 Audio Control issue, because the sound comes from the screen reader, not the page.
 
 - **Tip:** NVDA says "unavailable" when the focused button becomes `aria-disabled`. When the bake ends with focus on Pause, you hear "Your cookies are ready", then "unavailable". That's honest feedback, and better than moving focus somewhere the user didn't ask to go.
+
+## Day 09 · Christmas traditions FAQ
+
+- **Tip:** on touch, Chrome paints a "tap highlight" over anything tappable. `-webkit-tap-highlight-color: transparent` removes it in normal mode, but forced colours overrides it. In Chrome's emulation and in a real Windows theme, the tap still flashes a solid block in the theme's colour, the same colour as the text (yellow in emulation, purple in Night sky). The hub doors and day 3 flash too, so it's the browser, not the build. We left it: hiding it would need `forced-color-adjust: none`, and then we'd own every colour on the control, just to remove feedback the browser adds on purpose. One flash is far below the 2.3.1 threshold.
+  - **Takeaways:** in forced colours, the browser also takes over colour properties you might not think of as colours. Test touch and forced colours *together*, because neither test alone showed the flash.
+
+- **Tip:** VoiceOver never calls `<summary>` a button. Safari says "översikt" (summary), and Chrome says "grupp" for the `<details>` and "expanderingstriangel" (disclosure triangle) for the summary. The triangle is macOS's role name, not the marker icon, and a default `<details>` sounds the same. NVDA says "button, collapsed/expanded". Both are correct native mappings, so don't add `role="button"` to "fix" it.
+
+- **Tip:** in forced colours, Chrome paints `<summary>` in the link colour (`LinkText`): yellow in emulation and purple in Night sky, including its borders. DevTools' Computed tab only shows the resolved `rgb()`, so compare it with a link and a button to work out which system colour it is.
+
+- **Tip:** NVDA saying "Dutch not supported" means the markup works: it read `lang="nl"` but had no Dutch voice. Add the voice in Windows Settings → Time & language → Speech, then restart NVDA.
+  - **Takeaway:** install a voice for every language you mark up, or you can't test 3.1.2 Language of Parts.
+
+- **Tip:** find in page (Cmd/Ctrl+F) finds text inside closed `<details>` and opens it. That's a big plus over hiding content with `display: none`.
