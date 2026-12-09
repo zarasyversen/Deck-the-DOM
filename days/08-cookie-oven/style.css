@@ -1,0 +1,147 @@
+/* Day 08: Cookie oven */
+
+/* ---- Kitchen card ------------------------------------------------------ */
+.kitchen {
+  --progress: 0;
+
+  display: grid;
+  gap: var(--space-s);
+  max-inline-size: 28rem;
+  margin-inline: auto;
+  padding: var(--space-m);
+  border: var(--border-width) dashed var(--color-border-soft);
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface);
+}
+
+/* ---- Oven illustration ------------------------------------------------- */
+.oven {
+  inline-size: min(100%, 16rem);
+  block-size: auto;
+  margin-inline: auto;
+  forced-color-adjust: none;
+}
+
+.oven__body,
+.oven__foot {
+  fill: var(--color-oven);
+  stroke: var(--color-oven-outline);
+  stroke-width: 3;
+}
+
+.oven__knob { fill: var(--color-oven-outline); }
+
+.oven__window {
+  fill: var(--color-oven-window);
+  stroke: var(--color-oven-outline);
+  stroke-width: 3;
+}
+
+.oven__tray {
+  stroke: var(--color-oven-tray);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.oven__dough {
+  fill: color-mix(in oklab, var(--color-dough), var(--color-baked) calc(var(--progress) * 100%));
+  stroke: var(--color-cookie-edge);
+  stroke-width: 2;
+}
+
+.oven__chip { fill: var(--color-choc-chip); }
+
+/* ---- Progress ---------------------------------------------------------- */
+.kitchen__label-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  margin-block-end: var(--space-3xs);
+  font-weight: 700;
+}
+
+.kitchen__percent {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bake-progress {
+  appearance: none;
+  display: block;
+  inline-size: 100%;
+  block-size: 1.5rem;
+  border: var(--border-width) solid var(--color-progress-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-progress-track);
+  overflow: hidden;
+  forced-color-adjust: none;
+}
+
+.bake-progress::-webkit-progress-bar {
+  background-color: transparent;
+}
+
+.bake-progress::-webkit-progress-value {
+  border-radius: var(--radius-pill);
+  background-color: var(--color-progress-fill);
+}
+
+.bake-progress::-moz-progress-bar {
+  border-radius: var(--radius-pill);
+  background-color: var(--color-progress-fill);
+}
+
+/* ---- Status ------------------------------------------------------------ */
+.kitchen__status {
+  min-block-size: calc(1em * var(--line-height-body));
+  color: var(--color-text-strong);
+  font-weight: 700;
+  text-align: center;
+}
+
+.kitchen__noscript {
+  color: var(--color-text-strong);
+  text-align: center;
+}
+
+/* ---- Buttons ----------------------------------------------------------- */
+.kitchen__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.kitchen-button {
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-m);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.kitchen-button:hover {
+  background-color: var(--color-bg);
+}
+
+.kitchen-button[aria-pressed="true"] {
+  border-color: var(--color-pressed-border);
+  background-color: var(--color-pressed-bg);
+  color: var(--color-pressed-text);
+  forced-color-adjust: none;
+}
+
+.kitchen-button[aria-disabled="true"] {
+  border-style: dashed;
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8 December: Cookie oven · Deck the DOM</title>
+  <link rel="stylesheet" href="../../shared/tokens.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="day-main">
+    <p class="day-eyebrow"><time datetime="2026-12-08">8 December</time></p>
+    <h1>Cookie oven</h1>
+    <p class="day-intro">Press Bake a batch and watch the cookies turn golden.</p>
+
+    <div class="kitchen" data-kitchen>
+      <svg class="oven" viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+        <rect class="oven__foot" x="34" y="132" width="20" height="12" rx="4"/>
+        <rect class="oven__foot" x="146" y="132" width="20" height="12" rx="4"/>
+        <rect class="oven__body" x="10" y="8" width="180" height="128" rx="20"/>
+        <circle class="oven__knob" cx="40" cy="30" r="7"/>
+        <circle class="oven__knob" cx="64" cy="30" r="7"/>
+        <circle class="oven__knob" cx="88" cy="30" r="7"/>
+        <rect class="oven__window" x="28" y="50" width="144" height="68" rx="12"/>
+        <path class="oven__tray" d="M40 104h120"/>
+        <g class="oven__cookie" transform="translate(64 86)">
+          <circle class="oven__dough" r="16"/>
+          <circle class="oven__chip" cx="-6" cy="-5" r="3"/>
+          <circle class="oven__chip" cx="6" cy="-3" r="2.5"/>
+          <circle class="oven__chip" cx="-1" cy="7" r="3"/>
+        </g>
+        <g class="oven__cookie" transform="translate(100 86)">
+          <circle class="oven__dough" r="16"/>
+          <circle class="oven__chip" cx="5" cy="-6" r="3"/>
+          <circle class="oven__chip" cx="-7" cy="1" r="2.5"/>
+          <circle class="oven__chip" cx="4" cy="7" r="3"/>
+        </g>
+        <g class="oven__cookie" transform="translate(136 86)">
+          <circle class="oven__dough" r="16"/>
+          <circle class="oven__chip" cx="-4" cy="-6" r="2.5"/>
+          <circle class="oven__chip" cx="7" cy="2" r="3"/>
+          <circle class="oven__chip" cx="-5" cy="6" r="3"/>
+        </g>
+      </svg>
+
+      <div class="kitchen__progress">
+        <div class="kitchen__label-row">
+          <label for="bake-progress">Baking progress</label>
+          <span class="kitchen__percent" aria-hidden="true" data-percent>0%</span>
+        </div>
+        <progress class="bake-progress" id="bake-progress" max="100" value="0" data-bake-progress></progress>
+      </div>
+
+      <p class="kitchen__status" role="status" data-status></p>
+
+      <noscript>
+        <p class="kitchen__noscript">The oven needs JavaScript to bake.</p>
+      </noscript>
+
+      <div class="kitchen__actions">
+        <button class="kitchen-button" type="button" data-bake-button>Bake a batch</button>
+        <button class="kitchen-button" type="button" aria-pressed="false" aria-disabled="true" data-pause-button>Pause</button>
+      </div>
+    </div>
+  </main>
+  <footer class="day-footer">
+    <a class="back-link" href="../../index.html"><span aria-hidden="true">←</span> Back to the calendar</a>
+  </footer>
+</body>
+</html>

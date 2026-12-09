@@ -163,6 +163,27 @@
   /* Tooltip. Text 8.39 on tooltip-bg, tooltip-bg 8.39 on surface. */
   --color-tooltip-bg:   var(--slate);
   --color-tooltip-text: var(--cream);
+
+  /* Cookie oven progress. Fill 5.13 on track, track border 6.03 on surface. */
+  --color-progress-track:  var(--linen);
+  --color-progress-border: var(--mauve-ink);
+  --color-progress-fill:   var(--saffron-ink);
+
+  /* Pressed toggle button. Text 8.39 on pressed-bg, pressed-bg and border 8.39 on surface. */
+  --color-pressed-bg:     var(--slate);
+  --color-pressed-text:   var(--cream);
+  --color-pressed-border: var(--slate);
+
+  /* Oven illustration (decorative). Window 5.97 on oven. Dough 7.68 and
+     baked 5.23 on window. Chips 7.68 on dough, 5.23 on baked. */
+  --color-oven:         var(--pale-pink);
+  --color-oven-outline: var(--mauve-ink);
+  --color-oven-window:  var(--slate);
+  --color-oven-tray:    var(--warm-grey);
+  --color-dough:        var(--linen);
+  --color-baked:        var(--saffron);
+  --color-choc-chip:    var(--slate);
+  --color-cookie-edge:  transparent;
 }
 
 /* ---- Layer 2: semantic colours, DARK ---------------------------------- */
@@ -249,6 +270,25 @@
     /* Text 13.01 on tooltip-bg, tooltip-bg 10.75 on surface. */
     --color-tooltip-bg:   var(--linen);
     --color-tooltip-text: var(--night);
+
+    /* Fill 8.86 on track, track border 6.52 on surface. */
+    --color-progress-track:  var(--night);
+    --color-progress-border: var(--warm-grey);
+    --color-progress-fill:   var(--saffron);
+
+    /* Text 13.01 on pressed-bg, pressed-bg and border 10.75 on surface. */
+    --color-pressed-bg:     var(--linen);
+    --color-pressed-text:   var(--night);
+    --color-pressed-border: var(--linen);
+
+    /* Oven 4.24 on surface, window 5.14 on oven. Dough 13.01, baked 8.86 on window. */
+    --color-oven:         var(--mauve);
+    --color-oven-outline: var(--warm-grey);
+    --color-oven-window:  var(--night);
+    --color-oven-tray:    var(--warm-grey);
+    --color-dough:        var(--linen);
+    --color-baked:        var(--saffron);
+    --color-choc-chip:    var(--slate);
   }
 }
 
@@ -259,6 +299,8 @@
    This is the ONLY place outside the palette where colour keywords may appear. */
 @media (forced-colors: active) {
   :root {
+    --color-focus: CanvasText;
+
     --color-switch-track:     Canvas;
     --color-switch-border:    CanvasText;
     --color-switch-thumb:     CanvasText;
@@ -303,6 +345,23 @@
 
     --color-tooltip-bg:   Canvas;
     --color-tooltip-text: CanvasText;
+
+    --color-progress-track:  Canvas;
+    --color-progress-border: CanvasText;
+    --color-progress-fill:   CanvasText;
+
+    --color-pressed-bg:     Highlight;
+    --color-pressed-text:   HighlightText;
+    --color-pressed-border: CanvasText;
+
+    --color-oven:         Canvas;
+    --color-oven-outline: CanvasText;
+    --color-oven-window:  Canvas;
+    --color-oven-tray:    CanvasText;
+    --color-dough:        Canvas;
+    --color-baked:        Canvas;
+    --color-choc-chip:    CanvasText;
+    --color-cookie-edge:  CanvasText;
   }
 }
 

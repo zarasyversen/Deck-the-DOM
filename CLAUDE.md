@@ -22,6 +22,7 @@ The goals:
 - Every build works on its own when its folder is opened in a browser.
 - Prefer modern CSS (custom properties, grid, `:has()`, `@media (prefers-*)`) over JavaScript for anything visual.
 - Use classic `<script defer>`, never `type="module"`, because ES modules don't load from `file://`.
+- JavaScript finds elements by `data-*` attributes, never by styling classes. Classes are for CSS, so renaming one for styling can't break the JS.
 
 ## Colours and tokens
 - Use CSS variables only. Never hard-code a colour value (hex, `rgb()`, `hsl()` or a named colour) anywhere except `shared/tokens.css`. This includes inline SVG: use `currentColor` or a variable.
