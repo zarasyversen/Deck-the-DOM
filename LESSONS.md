@@ -147,3 +147,14 @@ This is a running list of accessibility mistakes AI made while building Deck the
 
 - **My question:** should a link inside a closed `<details>` get `aria-hidden="true"`? No. A closed `<details>` doesn't render its content, so the link is already gone from the screen, the tab order and the accessibility tree, and it all comes back when the question opens. `aria-hidden` would need JavaScript to remove it again, and if that fails you get a focusable link that screen readers can't see (4.1.2 Name, Role, Value). Tested with a Wikipedia link in each card of the TV question.
   - **Takeaway:** this is a strong reason to use `<details>` instead of a custom collapse. The browser keeps visibility, focus and the accessibility tree in sync for free, while a custom collapse has to get all three right in JavaScript.
+
+## Day 10 · Party confetti (mini)
+
+- **Mistake:** the AI made sure the confetti couldn't cover the *button*, but let it fly over the rest of the page. It landed on the heading and intro text. In forced colours the pieces were `CanvasText`, the same colour as the text, so letters merged with confetti. The calm reduced-motion version keeps pieces still for 2 s, and stacking bursts keeps them there as long as you keep pressing.
+  - **WCAG:** no strict failure, because the decoration is short and user-triggered, but it hurt readability (1.4.3 in spirit).
+  - **Fix:** a "party stage" with `overflow: clip` holds the confetti layer, so pieces can't reach any text. The status message sits below the stage.
+  - **Takeaways:** check what decoration *covers*, not just what it moves past. In forced colours, decoration and text often become the very same colour. A calm version that holds still makes an overlap last longer, not shorter.
+
+- **Tip:** make the calm version the default and add motion inside `@media (prefers-reduced-motion: no-preference)`. If anything goes wrong, users get the calm version, not motion they didn't ask for.
+
+- **Tip:** on a button that updates a `role="status"` region, VoiceOver (Safari and Chrome) finishes reading the button first and then reads only the *latest* message, so spamming the button doesn't queue up messages. NVDA stops reading the button as soon as you press and reads the new message straight away. Neither piles up messages, so there was no need to throttle them.

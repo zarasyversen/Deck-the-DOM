@@ -184,6 +184,17 @@
   --color-baked:        var(--saffron);
   --color-choc-chip:    var(--slate);
   --color-cookie-edge:  transparent;
+
+  /* Party button. Text 5.73 on button-bg, button-bg 5.73 on surface. */
+  --color-party-button-bg:   var(--coral-ink);
+  --color-party-button-text: var(--cream);
+
+  /* Confetti (decorative) */
+  --color-confetti-1: var(--saffron);
+  --color-confetti-2: var(--coral);
+  --color-confetti-3: var(--sage);
+  --color-confetti-4: var(--mauve);
+  --color-confetti-5: var(--coral-ink);
 }
 
 /* ---- Layer 2: semantic colours, DARK ---------------------------------- */
@@ -289,6 +300,16 @@
     --color-dough:        var(--linen);
     --color-baked:        var(--saffron);
     --color-choc-chip:    var(--slate);
+
+    /* Text 8.86 on button-bg, button-bg 7.31 on surface. */
+    --color-party-button-bg:   var(--saffron);
+    --color-party-button-text: var(--night);
+
+    --color-confetti-1: var(--saffron);
+    --color-confetti-2: var(--coral);
+    --color-confetti-3: var(--sage);
+    --color-confetti-4: var(--pale-pink);
+    --color-confetti-5: var(--sand);
   }
 }
 
@@ -362,6 +383,12 @@
     --color-baked:        Canvas;
     --color-choc-chip:    CanvasText;
     --color-cookie-edge:  CanvasText;
+
+    --color-confetti-1: CanvasText;
+    --color-confetti-2: CanvasText;
+    --color-confetti-3: CanvasText;
+    --color-confetti-4: CanvasText;
+    --color-confetti-5: CanvasText;
   }
 }
 

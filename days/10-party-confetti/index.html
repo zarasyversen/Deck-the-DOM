@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 December: Party confetti · Deck the DOM</title>
+  <link rel="stylesheet" href="../../shared/tokens.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="day-main">
+    <p class="day-eyebrow"><time datetime="2026-12-10">10 December</time></p>
+    <h1>Party confetti</h1>
+    <p class="day-intro">Press Throw confetti for a tiny party.</p>
+
+    <div class="party">
+      <div class="party__stage">
+        <div class="confetti" aria-hidden="true" data-confetti-layer></div>
+        <button class="party-button" type="button" data-confetti-button>Throw confetti</button>
+      </div>
+
+      <p class="party__status" role="status" data-status></p>
+
+      <noscript>
+        <p class="party__noscript">The confetti needs JavaScript.</p>
+      </noscript>
+    </div>
+  </main>
+  <footer class="day-footer">
+    <a class="back-link" href="../../index.html"><span aria-hidden="true">←</span> Back to the calendar</a>
+  </footer>
+</body>
+</html>

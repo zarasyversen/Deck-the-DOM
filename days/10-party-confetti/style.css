@@ -1,0 +1,127 @@
+/* Day 10: Party confetti */
+
+/* ---- Card -------------------------------------------------------------- */
+.party {
+  display: grid;
+  gap: var(--space-s);
+  max-inline-size: 28rem;
+  margin-inline: auto;
+  padding: var(--space-m);
+  border: var(--border-width) dashed var(--color-border-soft);
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface);
+}
+
+.party__stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: calc(2 * var(--space-2xl)) var(--space-s) var(--space-m);
+  border-radius: var(--radius-m);
+  background-color: var(--color-bg);
+  overflow: clip;
+}
+
+.party__status {
+  min-block-size: calc(1em * var(--line-height-body));
+  color: var(--color-text-strong);
+  font-size: var(--font-size-l);
+  font-weight: 800;
+  text-align: center;
+}
+
+.party__noscript {
+  color: var(--color-text-strong);
+  text-align: center;
+}
+
+/* ---- Button ------------------------------------------------------------ */
+.party-button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-block-size: 3.25rem;
+  padding-inline: var(--space-l);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-party-button-bg);
+  color: var(--color-party-button-text);
+  font-size: var(--font-size-l);
+  font-weight: 800;
+  cursor: pointer;
+  transition: scale var(--duration-fast) var(--ease-bounce);
+}
+
+.party-button::before {
+  content: "🎉" / "";
+}
+
+.party-button:active {
+  scale: 0.95;
+}
+
+/* ---- Confetti ---------------------------------------------------------- */
+.confetti {
+  --calm-duration: 2000ms;
+  --pop-duration: 1400ms;
+
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  forced-color-adjust: none;
+}
+
+.confetti__piece {
+  position: absolute;
+  left: var(--origin-x);
+  top: var(--origin-y);
+  inline-size: 0.5rem;
+  block-size: 0.75rem;
+  margin: -0.375rem 0 0 -0.25rem;
+  border-radius: 2px;
+  background-color: var(--piece-color, var(--color-confetti-1));
+  translate: var(--dx) var(--dy);
+  rotate: var(--spin);
+  animation: confetti-settle var(--calm-duration) ease-in-out var(--delay) both;
+}
+
+.confetti__piece--round {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 50%;
+}
+
+@keyframes confetti-settle {
+  0%       { opacity: 0; }
+  20%, 70% { opacity: 1; }
+  100%     { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .confetti__piece {
+    animation: confetti-pop var(--pop-duration) var(--delay) both;
+  }
+}
+
+@keyframes confetti-pop {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  45% {
+    translate: var(--dx) var(--dy);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: calc(var(--dx) * 1.2) calc(var(--dy) + 8rem);
+    rotate: var(--spin);
+  }
+}
