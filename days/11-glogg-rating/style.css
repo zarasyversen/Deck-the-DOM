@@ -1,0 +1,137 @@
+/* Day 11: Rate the glögg */
+
+/* ---- Card -------------------------------------------------------------- */
+.glogg-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-m);
+  max-inline-size: 36rem;
+  margin-inline: auto;
+  padding: var(--space-m) var(--space-s);
+  border: var(--border-width) dashed var(--color-border-soft);
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface);
+}
+
+/* ---- Mug illustration -------------------------------------------------- */
+.mug {
+  inline-size: 8rem;
+  block-size: auto;
+  flex: none;
+  forced-color-adjust: none;
+}
+
+.mug__steam {
+  fill: none;
+  stroke: var(--color-steam);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.mug__cinnamon { fill: var(--color-cinnamon); }
+
+.mug__handle {
+  fill: none;
+  stroke: var(--color-mug-outline);
+  stroke-width: 6;
+}
+
+.mug__body {
+  fill: var(--color-mug);
+  stroke: var(--color-mug-outline);
+  stroke-width: 3;
+}
+
+.mug__glogg { fill: var(--color-glogg); }
+.mug__heart { fill: var(--color-mug-heart); }
+
+.mug__orange circle {
+  fill: var(--color-orange);
+  stroke: var(--color-orange-rind);
+  stroke-width: 2.5;
+}
+
+.mug__segments {
+  fill: none;
+  stroke: var(--color-orange-rind);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* ---- Rating ------------------------------------------------------------ */
+.rating {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rating__legend {
+  padding: 0;
+  margin-block-end: var(--space-2xs);
+  color: var(--color-text-strong);
+  font-size: var(--font-size-l);
+  font-weight: 700;
+}
+
+.rating__stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs);
+}
+
+.rating__star {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: var(--space-3xs);
+  border-radius: var(--radius-m);
+  cursor: pointer;
+}
+
+.rating__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rating__star:has(.rating__input:focus-visible) {
+  outline: var(--focus-width) solid var(--color-focus);
+}
+
+.rating__icon {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  fill: var(--color-star-empty);
+  stroke: var(--color-star-outline);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  forced-color-adjust: none;
+  transition: fill var(--duration-fast) var(--ease-out);
+}
+
+.rating__star:has(.rating__input:checked) .rating__icon,
+.rating__star:has(~ .rating__star .rating__input:checked) .rating__icon {
+  fill: var(--color-star-filled);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rating__icon {
+    transition:
+      fill var(--duration-fast) var(--ease-out),
+      rotate var(--duration-base) var(--ease-bounce),
+      scale var(--duration-base) var(--ease-bounce);
+  }
+
+  .rating__star:hover .rating__icon {
+    rotate: -12deg;
+    scale: 1.12;
+  }
+}

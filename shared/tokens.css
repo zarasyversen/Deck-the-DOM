@@ -195,6 +195,22 @@
   --color-confetti-3: var(--sage);
   --color-confetti-4: var(--mauve);
   --color-confetti-5: var(--coral-ink);
+
+  /* Star rating, on --color-surface. Outline and filled star 5.61. Plain
+     saffron is only 1.61 on cream, so it can't show the filled state. */
+  --color-star-outline: var(--saffron-ink);
+  --color-star-filled:  var(--saffron-ink);
+  --color-star-empty:   transparent;
+
+  /* Glögg mug (decorative) */
+  --color-mug:          var(--coral);
+  --color-mug-outline:  var(--slate);
+  --color-mug-heart:    var(--cream);
+  --color-glogg:        var(--coral-ink);
+  --color-orange:       var(--saffron);
+  --color-orange-rind:  var(--saffron-ink);
+  --color-cinnamon:     var(--saffron-ink);
+  --color-steam:        var(--mauve);
 }
 
 /* ---- Layer 2: semantic colours, DARK ---------------------------------- */
@@ -310,6 +326,14 @@
     --color-confetti-3: var(--sage);
     --color-confetti-4: var(--pale-pink);
     --color-confetti-5: var(--sand);
+
+    /* Outline and filled star 7.31 on surface. */
+    --color-star-outline: var(--saffron);
+    --color-star-filled:  var(--saffron);
+
+    --color-mug-outline:  var(--warm-grey);
+    --color-mug-heart:    var(--linen);
+    --color-steam:        var(--warm-grey);
   }
 }
 
@@ -389,6 +413,19 @@
     --color-confetti-3: CanvasText;
     --color-confetti-4: CanvasText;
     --color-confetti-5: CanvasText;
+
+    --color-star-outline: CanvasText;
+    --color-star-filled:  CanvasText;
+    --color-star-empty:   Canvas;
+
+    --color-mug:          Canvas;
+    --color-mug-outline:  CanvasText;
+    --color-mug-heart:    CanvasText;
+    --color-glogg:        CanvasText;
+    --color-orange:       Canvas;
+    --color-orange-rind:  CanvasText;
+    --color-cinnamon:     CanvasText;
+    --color-steam:        CanvasText;
   }
 }
 

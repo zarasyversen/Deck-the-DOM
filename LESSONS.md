@@ -158,3 +158,23 @@ This is a running list of accessibility mistakes AI made while building Deck the
 - **Tip:** make the calm version the default and add motion inside `@media (prefers-reduced-motion: no-preference)`. If anything goes wrong, users get the calm version, not motion they didn't ask for.
 
 - **Tip:** on a button that updates a `role="status"` region, VoiceOver (Safari and Chrome) finishes reading the button first and then reads only the *latest* message, so spamming the button doesn't queue up messages. NVDA stops reading the button as soon as you press and reads the new message straight away. Neither piles up messages, so there was no need to throttle them.
+
+## Day 11 · Rate the glögg
+
+- **Mistake:** each star radio got its name from a `<span class="visually-hidden">1 star</span>` inside its label. The name was right, but the hidden text was still text on the page. VoiceOver (Safari and Chrome) stopped on it between the stars and read the name a second time. NVDA in browse mode said "radio button, not checked" and only read "2 stars" on the next Down arrow. The label's `display: grid` and the span's `position: absolute` split the radio and its text onto separate "lines" for the screen reader.
+  - **WCAG:** no failure (the name, role and state were correct, 4.1.2 Name, Role, Value), but every star took two stops.
+  - **Fix:** `aria-label="1 star"` on each radio, and the span removed.
+  - **Takeaways:** visually hidden text is still *content*, not only a name. Screen readers in browse mode read it as text. In the accessibility tree, look for a `StaticText` next to a control that repeats its name. Layout CSS (grid, absolute positioning) changes how screen readers group a control with its text.
+
+- **Watch out (caught before shipping):** our shared `.visually-hidden` has `:not(:focus)`, so the skip link can appear when focused. On a radio, that would have made the input pop into view on focus.
+  - **WCAG:** none, but a visual glitch on every keypress.
+  - **Fix:** a transparent radio (`opacity: 0`) covering the star, with a real `outline` on the label through `:has(.rating__input:focus-visible)`.
+  - **Takeaway:** check what a shared utility class does on focus before using it on a focusable element.
+
+- **Watch out (caught before shipping):** the obvious star colour, saffron, is only 1.61:1 on the cream card, so a filled star would barely differ from an empty one.
+  - **WCAG:** 1.4.11 Non-text Contrast
+  - **Fix:** the filled star is saffron-ink in light mode (5.61:1), and the state is shown by shape (filled vs hollow).
+
+- **Tip:** with no radio checked, Shift+Tab into a group lands on the first radio in Chrome (as in the APG pattern) and on the last in Safari. Both are allowed. Once a radio is checked, every browser lands on it.
+
+- **Tip:** NVDA's Swedish voice spelled out `<span lang="sv">glögg</span>` letter by letter ("g-l-ö-g-g"). The markup works, because the voice switched. "Lussekatter" on the hub is read normally by the same voice, so it's a quirk of this word in this voice, not of the markup.
