@@ -1,0 +1,164 @@
+/* Day 14: Christmas menu */
+
+.menu {
+  display: grid;
+  gap: var(--space-s);
+  max-inline-size: 36rem;
+  margin-inline: auto;
+}
+
+.course-1 { --course: var(--color-course-1); }
+.course-2 { --course: var(--color-course-2); }
+.course-3 { --course: var(--color-course-3); }
+.course-4 { --course: var(--color-course-4); }
+
+/* ---- Garland ----------------------------------------------------------- */
+.menu__tabs {
+  --hang: 1.5rem;
+  --bauble-h: 3.5rem;
+  --row-gap: calc(var(--hang) + var(--space-s));
+  --row: calc(var(--bauble-h) + var(--row-gap));
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--row-gap) var(--space-s);
+  padding-block-start: var(--hang);
+  background:
+    radial-gradient(circle at 50% 0.25rem, var(--color-garland) 0.2rem, transparent 0.22rem)
+      0 0 / 0.75rem var(--row) repeat,
+    linear-gradient(to bottom, transparent 0.2rem, var(--color-garland) 0.2rem 0.3rem, transparent 0.3rem)
+      0 0 / 100% var(--row) repeat-y;
+}
+
+/* ---- Baubles (tabs) ---------------------------------------------------- */
+.menu__tab {
+  --drop: 0rem;
+
+  position: relative;
+  min-inline-size: 6rem;
+  block-size: var(--bauble-h);
+  padding-inline: var(--space-m);
+  border: var(--border-width) solid var(--course);
+  border-radius: 50% / 45% 45% 55% 55%;
+  background-color: var(--color-tab-bg);
+  color: var(--course);
+  font-weight: 700;
+  cursor: pointer;
+  forced-color-adjust: none;
+  translate: 0 var(--drop);
+  transition:
+    translate var(--duration-base) var(--ease-bounce),
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.menu__tab::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(0.25rem - var(--hang) - var(--drop)) calc(100% - 0.125rem);
+  inset-inline-start: 50%;
+  inline-size: 0.875rem;
+  translate: -50% 0;
+  border-radius: 0.15rem;
+  background:
+    linear-gradient(var(--color-bauble-cap) 0 0) center bottom / 100% 0.5rem no-repeat,
+    linear-gradient(var(--color-garland) 0 0) center top / var(--border-width) 100% no-repeat;
+}
+
+.menu__tab[aria-selected="true"] {
+  --drop: var(--space-2xs);
+
+  background-color: var(--course);
+  color: var(--color-course-text);
+}
+
+.menu__tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 12%;
+  inset-inline-start: 13%;
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-block-start: var(--border-width) solid var(--color-bauble-shine);
+  border-inline-start: var(--border-width) solid var(--color-bauble-shine);
+  border-radius: 50%;
+}
+
+@media (hover: hover) {
+  .menu__tab[aria-selected="false"]:hover {
+    text-decoration: underline wavy;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.3em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu__tab[aria-selected="true"] {
+    transform-origin: 50% calc(0.25rem - var(--hang) - var(--drop));
+    animation: bauble-swing calc(2 * var(--duration-slow)) var(--ease-out);
+  }
+}
+
+@keyframes bauble-swing {
+  25% { rotate: 8deg; }
+  50% { rotate: -5deg; }
+  75% { rotate: 2deg; }
+}
+
+/* ---- Panels ------------------------------------------------------------ */
+.menu__panel {
+  padding: var(--space-m);
+  border: var(--border-width) solid var(--course);
+  border-block-start-width: var(--space-2xs);
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface);
+}
+
+.menu__heading {
+  margin-block-end: var(--space-s);
+  color: var(--course);
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+}
+
+.menu__dishes {
+  display: grid;
+  gap: var(--space-s);
+  padding: 0;
+  list-style: none;
+}
+
+.dish + .dish {
+  padding-block-start: var(--space-s);
+  border-block-start: var(--border-width) dashed var(--color-border-soft);
+}
+
+.dish__name {
+  display: block;
+  color: var(--course);
+  font-size: var(--font-size-l);
+  font-weight: 700;
+}
+
+.dish__about {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+.dish__link {
+  white-space: nowrap;
+}
+
+.dish__link-icon {
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  margin-inline-start: 0.2em;
+  vertical-align: -0.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

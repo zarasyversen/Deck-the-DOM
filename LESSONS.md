@@ -178,3 +178,20 @@ This is a running list of accessibility mistakes AI made while building Deck the
 - **Tip:** with no radio checked, Shift+Tab into a group lands on the first radio in Chrome (as in the APG pattern) and on the last in Safari. Both are allowed. Once a radio is checked, every browser lands on it.
 
 - **Tip:** NVDA's Swedish voice spelled out `<span lang="sv">glögg</span>` letter by letter ("g-l-ö-g-g"). The markup works, because the voice switched. "Lussekatter" on the hub is read normally by the same voice, so it's a quirk of this word in this voice, not of the markup.
+
+## Day 14 · Christmas menu
+
+- **Mistake:** the AI hid the tablist with the `hidden` attribute for when JavaScript doesn't run, but its CSS gave the tablist `display: flex`. Author CSS beats the browser's built-in `[hidden] { display: none }`, so without JS the tabs showed anyway: `role="tab"` buttons that did nothing, with a hover effect.
+  - **WCAG:** 4.1.2 Name, Role, Value (tabs exposed that don't work)
+  - **Fix:** `[hidden]:not([hidden="until-found"]) { display: none !important; }` in `shared/base.css`, so every build is protected.
+  - **Takeaways:** `hidden` is only a default style, and any `display` rule overrides it. Test the "without JavaScript" state for real instead of trusting the markup.
+
+- **Mistake:** the course name was only on the tab. At 400% zoom the selected tab scrolled out of view, so the panel was just a list of dishes with no clue which course it was. Only the panel's colour edge hinted at it.
+  - **WCAG:** 1.3.1 Info and Relationships, related to 2.4.6 Headings and Labels and 1.4.1 Use of Color
+  - **Fix:** every panel starts with a visible `h2` naming its course.
+  - **Takeaways:** the link between a tab and its panel is visual: they sit next to each other. When zoom or reflow pulls them apart, the panel needs its own label. 400% zoom is narrow *and short*, unlike a phone in portrait, and screen magnifiers don't trigger media queries at all, so always show the label instead of using a media query.
+
+- **My question:** should the tablist, panels and wrapper be more semantic than `div`? No. A `role` replaces the element's own semantics, so `<section role="tabpanel">` or `<ul role="tablist">` sounds exactly like a div. A layout-only wrapper should stay a div, because a named `<section>` would add a landmark that repeats `main` and the `h1`.
+  - **Takeaway:** "native first" mattered for the *tabs*: real `<button>`s gave us focus, Enter and Space, and forced colours handling for free.
+
+- **Tip:** on a Mac laptop, Home and End are Fn+Left and Fn+Right. Cmd+Left is a different shortcut (back in Chrome), so the tab script ignores arrows pressed with Cmd, Ctrl or Alt.

@@ -80,6 +80,11 @@ a:hover {
 }
 
 /* ---- Utilities --------------------------------------------------------- */
+/* Author display rules beat the browser's [hidden] style, so enforce it */
+[hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
+
 .visually-hidden:not(:focus):not(:active) {
   position: absolute;
   inline-size: 1px;

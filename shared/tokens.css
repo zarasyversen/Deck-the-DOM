@@ -211,6 +211,22 @@
   --color-orange-rind:  var(--saffron-ink);
   --color-cinnamon:     var(--saffron-ink);
   --color-steam:        var(--mauve);
+
+  /* Christmas menu. A course colour is the bauble edge and its text on
+     tab-bg, the selected bauble's fill on bg, and the panel edge and dish
+     names on surface. On bg / on tab-bg and surface / course-text on it:
+     1 sage-ink 6.16 / 6.73 / 6.73, 2 coral-ink 5.24 / 5.73 / 5.73,
+     3 saffron-ink 5.13 / 5.61 / 5.61, 4 mauve-ink 5.51 / 6.03 / 6.03.
+     Garland, cap and shine are decorative. */
+  --color-tab-bg:       var(--cream);
+  --color-course-1:     var(--sage-ink);
+  --color-course-2:     var(--coral-ink);
+  --color-course-3:     var(--saffron-ink);
+  --color-course-4:     var(--mauve-ink);
+  --color-course-text:  var(--cream);
+  --color-garland:      var(--sage-ink);
+  --color-bauble-cap:   var(--saffron-ink);
+  --color-bauble-shine: var(--cream);
 }
 
 /* ---- Layer 2: semantic colours, DARK ---------------------------------- */
@@ -334,6 +350,19 @@
     --color-mug-outline:  var(--warm-grey);
     --color-mug-heart:    var(--linen);
     --color-steam:        var(--warm-grey);
+
+    /* On bg / on tab-bg and surface / course-text on it: 1 sage 5.62 / 4.64
+       / 5.62, 2 coral 6.02 / 4.97 / 6.02, 3 saffron 8.86 / 7.31 / 8.86,
+       4 dusty-rose 7.38 / 6.09 / 7.38 (mauve is only 4.24 on surface). */
+    --color-tab-bg:       var(--night-raised);
+    --color-course-1:     var(--sage);
+    --color-course-2:     var(--coral);
+    --color-course-3:     var(--saffron);
+    --color-course-4:     var(--dusty-rose);
+    --color-course-text:  var(--night);
+    --color-garland:      var(--sage);
+    --color-bauble-cap:   var(--saffron);
+    --color-bauble-shine: var(--linen);
   }
 }
 
@@ -426,6 +455,16 @@
     --color-orange-rind:  CanvasText;
     --color-cinnamon:     CanvasText;
     --color-steam:        CanvasText;
+
+    --color-tab-bg:       Canvas;
+    --color-course-1:     CanvasText;
+    --color-course-2:     CanvasText;
+    --color-course-3:     CanvasText;
+    --color-course-4:     CanvasText;
+    --color-course-text:  Canvas;
+    --color-garland:      CanvasText;
+    --color-bauble-cap:   CanvasText;
+    --color-bauble-shine: Canvas;
   }
 }
 

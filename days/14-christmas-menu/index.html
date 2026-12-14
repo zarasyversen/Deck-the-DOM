@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14 December: Christmas menu · Deck the DOM</title>
+  <link rel="stylesheet" href="../../shared/tokens.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="day-main">
+    <p class="day-eyebrow"><time datetime="2026-12-14">14 December</time></p>
+    <h1 id="menu-title">Christmas menu</h1>
+    <p class="day-intro">A cozy Swedish and Dutch Christmas dinner. Pick a course to see what's on the table.</p>
+
+    <div class="menu">
+      <div class="menu__tabs" role="tablist" aria-labelledby="menu-title" data-tablist hidden>
+        <button class="menu__tab course-1" type="button" role="tab" id="tab-starters" aria-selected="true" aria-controls="panel-starters" data-tab>Starters</button>
+        <button class="menu__tab course-2" type="button" role="tab" id="tab-mains" aria-selected="false" aria-controls="panel-mains" tabindex="-1" data-tab>Mains</button>
+        <button class="menu__tab course-3" type="button" role="tab" id="tab-desserts" aria-selected="false" aria-controls="panel-desserts" tabindex="-1" data-tab>Desserts</button>
+        <button class="menu__tab course-4" type="button" role="tab" id="tab-drinks" aria-selected="false" aria-controls="panel-drinks" tabindex="-1" data-tab>Drinks</button>
+      </div>
+
+      <div class="menu__panel course-1" role="tabpanel" id="panel-starters" aria-labelledby="tab-starters" tabindex="0">
+        <h2 class="menu__heading">Starters</h2>
+        <!-- role="list": Safari + VoiceOver drops list semantics with list-style: none -->
+        <ul class="menu__dishes" role="list">
+          <li class="dish">
+            <span class="dish__name" lang="sv">Sill</span>
+            <span class="dish__about"><a class="dish__link" href="https://en.wikipedia.org/wiki/Pickled_herring" target="_blank" rel="noopener">Pickled herring<span class="visually-hidden"> (opens in a new tab)</span><svg class="dish__link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a> in mustard, onion or dill sauce.</span>
+          </li>
+          <li class="dish">
+            <span class="dish__name" lang="sv">Gravlax</span>
+            <span class="dish__about">Cured salmon with a sweet mustard and dill sauce.</span>
+          </li>
+          <li class="dish">
+            <span class="dish__name" lang="nl">Huzarensalade</span>
+            <span class="dish__about">Dutch potato salad with meat, pickles and mayonnaise.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="menu__panel course-2" role="tabpanel" id="panel-mains" aria-labelledby="tab-mains" tabindex="0">
+        <h2 class="menu__heading">Mains</h2>
+        <ul class="menu__dishes" role="list">
+          <li class="dish">
+            <span class="dish__name" lang="sv">Julskinka</span>
+            <span class="dish__about">Christmas ham with a mustard and breadcrumb crust.</span>
+          </li>
+          <li class="dish">
+            <span class="dish__name" lang="sv">Köttbullar</span>
+            <span class="dish__about">Small meatballs, often with lingonberry jam.</span>
+          </li>
+          <li class="dish">
+            <span class="dish__name" lang="sv">Janssons frestelse</span>
+            <span class="dish__about">A creamy potato gratin with onion and sprats.</span>
+          </li>
+          <li class="dish">
+            <span class="dish__name" lang="nl">Gourmetten</span>
+            <span class="dish__about">Everyone cooks small bites on a tabletop grill.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="menu__panel course-3" role="tabpanel" id="panel-desserts" aria-labelledby="tab-desserts" tabindex="0">
+        <h2 class="menu__heading">Desserts</h2>
+        <ul class="menu__dishes" role="list">
+          <li class="dish">
+            <span class="dish__name" lang="sv">Ris à la Malta</span>
+            <span class="dish__about">Cold rice pudding with whipped cream and berry sauce.</span>
+          </li>
+          <li class="dish">
+            <span class="dish__name" lang="nl">Kerststol</span>
+            <span class="dish__about">Fruit bread with a soft almond paste centre.</span>
+          </li>
+          <li class="dish">
+            <span class="dish__name" lang="sv">Pepparkakor</span>
+            <span class="dish__about">Thin, crisp ginger biscuits.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="menu__panel course-4" role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" tabindex="0">
+        <h2 class="menu__heading">Drinks</h2>
+        <ul class="menu__dishes" role="list">
+          <li class="dish">
+            <span class="dish__name" lang="sv">Glögg</span>
+            <span class="dish__about">Mulled wine with raisins and almonds.</span>
+          </li>
+          <li class="dish">
+            <span class="dish__name" lang="sv">Julmust</span>
+            <span class="dish__about">A sweet, dark Christmas soda.</span>
+          </li>
+          <li class="dish">
+            <span class="dish__name" lang="nl">Warme chocolademelk</span>
+            <span class="dish__about">Dutch hot chocolate, often with whipped cream.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer class="day-footer">
+    <a class="back-link" href="../../index.html"><span aria-hidden="true">←</span> Back to the calendar</a>
+  </footer>
+</body>
+</html>
