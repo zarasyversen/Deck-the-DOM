@@ -1,0 +1,185 @@
+/* Day 15: Wish list */
+
+/* ---- Letter (airmail card) --------------------------------------------- */
+.letter {
+  position: relative;
+  max-inline-size: 36rem;
+  margin-inline: auto;
+  padding: calc(var(--space-m) + var(--space-2xs)) var(--space-s) var(--space-m);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface);
+  box-shadow: 0 var(--space-3xs) var(--space-s) var(--color-shadow);
+}
+
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: var(--space-2xs);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-ribbon-2) 0 var(--space-xs),
+    transparent var(--space-xs) var(--space-l),
+    var(--color-ribbon-3) var(--space-l) calc(var(--space-l) + var(--space-xs)),
+    transparent calc(var(--space-l) + var(--space-xs)) calc(2 * var(--space-l))
+  );
+}
+
+/* ---- Add form ---------------------------------------------------------- */
+.wish-form__label {
+  display: block;
+  margin-block-end: var(--space-3xs);
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+
+.wish-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.wish-form__input {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-s);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-m);
+  background-color: var(--color-bg);
+}
+
+.wish-form__input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.wish-form__add {
+  flex: none;
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-m);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-button-bg);
+  color: var(--color-button-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wish-form__error {
+  margin-block-start: var(--space-3xs);
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+/* ---- Status ------------------------------------------------------------ */
+.wish-status {
+  color: var(--color-text-muted);
+}
+
+.wish-form:not([hidden]) + .wish-status {
+  min-block-size: 1lh;
+  margin-block: var(--space-2xs) var(--space-s);
+}
+
+.wish-noscript {
+  margin-block-end: var(--space-s);
+  color: var(--color-text-muted);
+}
+
+/* ---- List -------------------------------------------------------------- */
+.letter__heading {
+  margin-block-end: var(--space-s);
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+}
+
+.wish-list {
+  display: grid;
+  gap: var(--space-2xs);
+  padding: 0;
+  list-style: none;
+}
+
+.wish-list:not(:has(.wish)) {
+  display: none;
+}
+
+.wish {
+  --ribbon: var(--color-ribbon-1);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-xs);
+  padding: var(--space-2xs) var(--space-xs);
+  border: var(--border-width) solid transparent;
+  border-inline-start: var(--space-2xs) solid var(--ribbon);
+  border-radius: var(--radius-m);
+  background-color: var(--color-bg);
+}
+
+.wish:nth-child(4n + 2) { --ribbon: var(--color-ribbon-2); }
+.wish:nth-child(4n + 3) { --ribbon: var(--color-ribbon-3); }
+.wish:nth-child(4n + 4) { --ribbon: var(--color-ribbon-4); }
+
+.wish::before {
+  content: "🎁" / "";
+  flex: none;
+}
+
+.wish__text {
+  flex: 1 1 8rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.wish__remove {
+  flex: none;
+  min-block-size: 2rem;
+  margin-inline-start: auto;
+  padding-inline: var(--space-xs);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  font-size: var(--font-size-s);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .wish-form__add:hover {
+    text-decoration: underline wavy;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.3em;
+  }
+
+  .wish__remove:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+}
+
+.wish-empty {
+  color: var(--color-text-muted);
+}
+
+.letter:has(.wish) .wish-empty {
+  display: none;
+}
+
+/* ---- Motion ------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  .wish--new {
+    animation: wish-pop var(--duration-slow) var(--ease-bounce);
+  }
+}
+
+@keyframes wish-pop {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}

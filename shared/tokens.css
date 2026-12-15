@@ -227,6 +227,16 @@
   --color-garland:      var(--sage-ink);
   --color-bauble-cap:   var(--saffron-ink);
   --color-bauble-shine: var(--cream);
+
+  /* Wish list. Button text 5.73 on button-bg, button-bg 5.73 on surface.
+     Error 5.73 on surface. Ribbons are decorative. */
+  --color-button-bg:   var(--coral-ink);
+  --color-button-text: var(--cream);
+  --color-error:       var(--coral-ink);
+  --color-ribbon-1:    var(--saffron);
+  --color-ribbon-2:    var(--coral);
+  --color-ribbon-3:    var(--sage);
+  --color-ribbon-4:    var(--mauve);
 }
 
 /* ---- Layer 2: semantic colours, DARK ---------------------------------- */
@@ -363,6 +373,16 @@
     --color-garland:      var(--sage);
     --color-bauble-cap:   var(--saffron);
     --color-bauble-shine: var(--linen);
+
+    /* Button text 8.86 on button-bg, button-bg 7.31 on surface.
+       Error 4.97 on surface. */
+    --color-button-bg:   var(--saffron);
+    --color-button-text: var(--night);
+    --color-error:       var(--coral);
+    --color-ribbon-1:    var(--saffron);
+    --color-ribbon-2:    var(--coral);
+    --color-ribbon-3:    var(--sage);
+    --color-ribbon-4:    var(--dusty-rose);
   }
 }
 
@@ -465,6 +485,11 @@
     --color-garland:      CanvasText;
     --color-bauble-cap:   CanvasText;
     --color-bauble-shine: Canvas;
+
+    --color-ribbon-1: CanvasText;
+    --color-ribbon-2: CanvasText;
+    --color-ribbon-3: CanvasText;
+    --color-ribbon-4: CanvasText;
   }
 }
 

@@ -195,3 +195,22 @@ This is a running list of accessibility mistakes AI made while building Deck the
   - **Takeaway:** "native first" mattered for the *tabs*: real `<button>`s gave us focus, Enter and Space, and forced colours handling for free.
 
 - **Tip:** on a Mac laptop, Home and End are Fn+Left and Fn+Right. Cmd+Left is a different shortcut (back in Chrome), so the tab script ignores arrows pressed with Cmd, Ctrl or Alt.
+
+## Day 15 · Wish list
+
+- **Mistake:** the AI expected the empty-input error to be silent when you press Enter in the input, because focus doesn't move. So it made the error an `aria-live` region as well as the input's `aria-describedby`. VoiceOver + Safari and NVDA + Chrome both read the focused input again when its `aria-invalid` and description changed, and then the live region read the error a second time.
+  - **WCAG:** no failure, but every error was heard twice (related to 3.3.1 Error Identification and 4.1.3 Status Messages)
+  - **Fix:** removed `aria-live`. `aria-invalid` + `aria-describedby` cover Enter (the focused input is read again) and clicking Add wish (focus moves to the input).
+  - **Takeaway:** don't add a live region because you *expect* silence. Test first. An extra announcement is a bug too.
+
+- **Mistake:** when the only wish was removed, focus went to the input. NVDA switched to focus mode, as it does in every edit field. The status "Removed … Your wish list is empty." was never heard (probably dropped during the mode switch, not proven), and the arrow keys only said "blank", so it felt like being stuck until Tab, Esc or NVDA+Space.
+  - **WCAG:** 4.1.3 Status Messages (the status wasn't heard), related to 2.4.3 Focus Order
+  - **Fix:** focus goes to the list's `h2` with `tabindex="-1"`. NVDA stays in browse mode, the status is heard, and Down arrow reads the empty message.
+  - **Takeaway:** moving focus into an edit field changes how NVDA's arrow keys work. That's expected when you're filling in a form, like after Add, but a surprise when you were browsing a list.
+
+- **Tip:** after Remove, VoiceOver + Safari reads the new focus first and then the status message. NVDA + Chrome reads the status first and then the new focus. Both read everything, and the page can't control the order.
+
+- **Tip:** in Safari, VoiceOver sometimes draws its cursor in the wrong place after an item is removed: on the next row, or on the empty spot where the item was. Real focus, speech and VO+Right navigation were all correct, and removing before or after moving focus made no difference. NVDA + Chrome placed its highlight correctly.
+  - **Takeaways:** VoiceOver's cursor rectangle isn't the page's focus. Check where focus really is with Tab or VO+Right before "fixing" it. Safari doesn't paint the page's focus styles in an inactive window, so a screenshot taken there shows only VoiceOver's ring, which helps tell the two apart.
+
+- **Tip:** in a real Windows contrast theme, a colour emoji like 🎁 is drawn as a monochrome outline in the theme's text colour. Chrome's emulation on a Mac kept it in colour.

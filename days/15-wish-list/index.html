@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15 December: Wish list · Deck the DOM</title>
+  <link rel="stylesheet" href="../../shared/tokens.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="day-main">
+    <p class="day-eyebrow"><time datetime="2026-12-15">15 December</time></p>
+    <h1>Wish list</h1>
+    <p class="day-intro">A little letter to Santa. Add what you wish for, and remove anything you change your mind about.</p>
+
+    <div class="letter">
+      <form class="wish-form" data-wish-form novalidate hidden>
+        <label class="wish-form__label" for="wish-input">Your wish</label>
+        <div class="wish-form__row">
+          <input class="wish-form__input" id="wish-input" type="text" name="wish" autocomplete="off" aria-describedby="wish-error" data-wish-input>
+          <button class="wish-form__add" type="submit">Add wish</button>
+        </div>
+        <p class="wish-form__error" id="wish-error" data-wish-error></p>
+      </form>
+
+      <p class="wish-status" role="status" data-wish-status></p>
+
+      <noscript>
+        <p class="wish-noscript">Adding and removing wishes needs JavaScript.</p>
+      </noscript>
+
+      <h2 class="letter__heading" tabindex="-1" data-wish-heading>My wishes</h2>
+      <!-- role="list": Safari + VoiceOver drops list semantics with list-style: none -->
+      <ul class="wish-list" role="list" data-wish-list>
+        <li class="wish" data-wish><span class="wish__text" data-wish-text>Woolly socks</span></li>
+        <li class="wish" data-wish><span class="wish__text" data-wish-text>A good book</span></li>
+        <li class="wish" data-wish><span class="wish__text" data-wish-text>Snow on Christmas Eve</span></li>
+      </ul>
+      <p class="wish-empty">Your wish list is empty. Time to dream up something new!</p>
+    </div>
+  </main>
+  <footer class="day-footer">
+    <a class="back-link" href="../../index.html"><span aria-hidden="true">←</span> Back to the calendar</a>
+  </footer>
+</body>
+</html>
