@@ -220,6 +220,23 @@ This is a running list of accessibility mistakes AI made while building Deck the
 - **Mistake:** the AI put `autofocus` on the Close button at the bottom of a modal dialog. At 400% zoom the dialog was taller than the window and scrolled inside itself, so focusing Close scrolled it to the bottom, with the heading out of view. The AI's first fix, `tabindex="-1"` and `autofocus` on the `h2`, solved the zoom problem but made NVDA say the title four times: as the dialog name, twice as the focused heading, and once more as it read on.
   - **WCAG:** no clear failure, but it works against 1.4.10 Reflow and 2.4.3 Focus Order
   - **Fix:** the script focuses the dialog itself (`tabindex="-1"`) and sets `scrollTop = 0`. It opens at its top, NVDA says the title twice instead of four times, and VoiceOver reads the name and then the heading.
+  - **NVDA + Chrome, before and after** (a new line is a pause, brackets mean NVDA read on by itself; the full transcripts are in the day's `NOTES.md`):
+    ```text
+    Heading focused:
+    Woolly mittens!
+    dialog
+    From Grandma (the paragraph)
+    Woolly mittens!
+    heading level 2
+    Woolly mittens!
+    heading level 2 Woolly mittens! From Grandma (the rest of the card)
+
+    Dialog focused:
+    Woolly mittens!
+    heading level 2
+    Woolly mittens!
+    From Grandma (the rest of the card)
+    ```
   - **Takeaway:** the APG advice is to focus the first control unless that would scroll the start of the content out of view, and then to focus something static at the top. For a short dialog that's mostly something to read, the dialog itself can be that static element. Check both 400% zoom and NVDA before choosing.
 
 - **Mistake:** the AI added `aria-describedby` on the dialog, pointing to its paragraph, so the content would be read on open. NVDA read it straight after "dialog" with no pause, and later read it again. Removing it made no difference in NVDA, because NVDA reads a dialog's text by itself when focus moves in. VoiceOver didn't read the description at all.

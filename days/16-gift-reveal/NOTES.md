@@ -24,6 +24,40 @@ It took three tries.
 | 2 | `tabindex="-1"` and `autofocus` on the `h2` | Opened at the top when zoomed, but NVDA said the title four times: as the dialog name, twice as the focused heading, and once more as it read on. |
 | 3 | The dialog itself, from the script | Opens at the top. NVDA: "Woolly mittens, heading level 2, Woolly mittens, From Grandma…" and then the rest of the card. VoiceOver: "Woolly mittens!, web dialog, with 4 items, heading level 2, Woolly mittens!" |
 
+### What NVDA + Chrome said
+This is what I heard when I opened the gift from Grandma. A new line means NVDA paused. Text in brackets is where NVDA read on without me pressing anything. Version 1 wasn't tested with NVDA, because the zoom problem replaced it first.
+
+**Version 2, focus on the heading, with `aria-describedby`:**
+```text
+Woolly mittens!
+dialog Hand-knitted, a little lumpy, and the warmest thing you'll wear all winter.
+Woolly mittens!
+heading level 2
+Woolly mittens!
+heading level 2 Woolly mittens! From Grandma (the rest of the card, up to Close)
+```
+
+**Version 2, focus on the heading, without `aria-describedby`:**
+```text
+Woolly mittens!
+dialog
+From Grandma (the paragraph)
+Woolly mittens!
+heading level 2
+Woolly mittens!
+heading level 2 Woolly mittens! From Grandma (the rest of the card)
+```
+
+**Version 3, focus on the dialog:**
+```text
+Woolly mittens!
+heading level 2
+Woolly mittens!
+From Grandma (the rest of the card)
+```
+
+Version 2 says the title four times and reads the card twice, with or without `aria-describedby`. Version 3 says the title twice and reads the card once.
+
 **Why it's in the script:** Chrome ignores `autofocus` on the `<dialog>` element itself and focuses its first focusable child instead, here Close. A dialog also can't take focus without `tabindex="-1"`. So the script runs `dialog.showModal()`, then `dialog.focus()`, then `dialog.scrollTop = 0`. The scroll reset undoes the scroll Chrome made while it briefly focused Close. Screen readers only hear about focus once the script has finished, so the moment on Close isn't announced.
 
 ## Why focus return needs a script
