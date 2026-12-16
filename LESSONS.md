@@ -214,3 +214,28 @@ This is a running list of accessibility mistakes AI made while building Deck the
   - **Takeaways:** VoiceOver's cursor rectangle isn't the page's focus. Check where focus really is with Tab or VO+Right before "fixing" it. Safari doesn't paint the page's focus styles in an inactive window, so a screenshot taken there shows only VoiceOver's ring, which helps tell the two apart.
 
 - **Tip:** in a real Windows contrast theme, a colour emoji like 🎁 is drawn as a monochrome outline in the theme's text colour. Chrome's emulation on a Mac kept it in colour.
+
+## Day 16 · Gift reveal
+
+- **Mistake:** the AI put `autofocus` on the Close button at the bottom of a modal dialog. At 400% zoom the dialog was taller than the window and scrolled inside itself, so focusing Close scrolled it to the bottom, with the heading out of view. The AI's first fix, `tabindex="-1"` and `autofocus` on the `h2`, solved the zoom problem but made NVDA say the title four times: as the dialog name, twice as the focused heading, and once more as it read on.
+  - **WCAG:** no clear failure, but it works against 1.4.10 Reflow and 2.4.3 Focus Order
+  - **Fix:** the script focuses the dialog itself (`tabindex="-1"`) and sets `scrollTop = 0`. It opens at its top, NVDA says the title twice instead of four times, and VoiceOver reads the name and then the heading.
+  - **Takeaway:** the APG advice is to focus the first control unless that would scroll the start of the content out of view, and then to focus something static at the top. For a short dialog that's mostly something to read, the dialog itself can be that static element. Check both 400% zoom and NVDA before choosing.
+
+- **Mistake:** the AI added `aria-describedby` on the dialog, pointing to its paragraph, so the content would be read on open. NVDA read it straight after "dialog" with no pause, and later read it again. Removing it made no difference in NVDA, because NVDA reads a dialog's text by itself when focus moves in. VoiceOver didn't read the description at all.
+  - **WCAG:** no failure, but it was redundant in NVDA and did nothing in VoiceOver (related to 4.1.2 Name, Role, Value)
+  - **Fix:** removed `aria-describedby`. The double reading really came from focusing the heading.
+  - **Takeaway:** as on day 15, an extra announcement added "to be safe" made things wordier. Add one only after testing shows it's needed. And when something is read twice, find out which part causes it before removing anything.
+
+- **Mistake:** in forced colours, the AI set the colours of a drawing inside a button to `CanvasText`. Windows uses `ButtonText` inside buttons. A system colour the author wrote is left alone, but the button's other colours are forced to `ButtonText`, so in a yellow-on-black theme the bow was white and everything else in the button was yellow.
+  - **WCAG:** no failure (the bow is decorative), but it doesn't respect the user's theme
+  - **Fix:** `ButtonFace` and `ButtonText` for anything drawn inside a button.
+  - **Takeaway:** Chrome's forced colours emulation uses white for both `CanvasText` and `ButtonText`, so this only shows in a real Windows theme with different button colours.
+
+- **Tip:** Chrome ignores `autofocus` on a `<dialog>` element itself and focuses its first focusable child instead, even when the dialog has `tabindex="-1"`. To focus the dialog, call `dialog.focus()` after `showModal()`.
+
+- **Tip:** in Safari, a mouse click doesn't focus a button. A native `<dialog>` tries to give focus back to whatever had it before it opened, which after a click is `<body>`. Remember the button that opened the dialog and focus it in the `close` event.
+
+- **Tip:** without a `tabindex`, Safari and Firefox on Mac made a modal `<dialog>` itself a tab stop (reached by Shift+Tab from its first control), at 100% and at 400% zoom. Chrome didn't. It isn't because the dialog scrolls, which was the AI's first guess. `tabindex="-1"` on the dialog removes the tab stop.
+
+- **Tip:** in a real Windows contrast theme, 🐭 and 🎄 were drawn as monochrome outlines, but 🧤 stayed in colour.

@@ -237,6 +237,19 @@
   --color-ribbon-2:    var(--coral);
   --color-ribbon-3:    var(--sage);
   --color-ribbon-4:    var(--mauve);
+
+  /* Gift reveal. The pastel wraps are only 1.41-1.93 on surface, so each
+     box gets a --color-border edge (6.03). Ribbon on its wrap / bow on
+     surface: 1 coral-ink 4.07 / 5.73, 2 mauve-ink 4.28 / 6.03,
+     3 sage-ink 3.49 / 6.73. The backdrop dims the page behind a modal
+     dialog (decorative). */
+  --color-gift-1-wrap:   var(--pale-pink);
+  --color-gift-1-ribbon: var(--coral-ink);
+  --color-gift-2-wrap:   var(--sand);
+  --color-gift-2-ribbon: var(--mauve-ink);
+  --color-gift-3-wrap:   var(--dusty-rose);
+  --color-gift-3-ribbon: var(--sage-ink);
+  --color-backdrop: color-mix(in srgb, var(--night) 55%, transparent);
 }
 
 /* ---- Layer 2: semantic colours, DARK ---------------------------------- */
@@ -383,6 +396,18 @@
     --color-ribbon-2:    var(--coral);
     --color-ribbon-3:    var(--sage);
     --color-ribbon-4:    var(--dusty-rose);
+
+    /* Ink wraps with pastel ribbons. The wraps are only 1.74-2.05 on
+       surface, so the box edge (warm-grey) carries it: 6.52. Ribbon on its
+       wrap / bow on surface: 1 saffron 3.57 / 7.31, 2 pale-pink 4.79 /
+       8.35, 3 sand 4.28 / 8.34. */
+    --color-gift-1-wrap:   var(--coral-ink);
+    --color-gift-1-ribbon: var(--saffron);
+    --color-gift-2-wrap:   var(--sage-ink);
+    --color-gift-2-ribbon: var(--pale-pink);
+    --color-gift-3-wrap:   var(--mauve-ink);
+    --color-gift-3-ribbon: var(--sand);
+    --color-backdrop: color-mix(in srgb, black 60%, transparent);
   }
 }
 
@@ -490,6 +515,14 @@
     --color-ribbon-2: CanvasText;
     --color-ribbon-3: CanvasText;
     --color-ribbon-4: CanvasText;
+
+    /* The gifts are drawn inside buttons, so they use the button pair */
+    --color-gift-1-wrap:   ButtonFace;
+    --color-gift-1-ribbon: ButtonText;
+    --color-gift-2-wrap:   ButtonFace;
+    --color-gift-2-ribbon: ButtonText;
+    --color-gift-3-wrap:   ButtonFace;
+    --color-gift-3-ribbon: ButtonText;
   }
 }
 

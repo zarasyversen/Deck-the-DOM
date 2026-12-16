@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16 December: Gift reveal · Deck the DOM</title>
+  <link rel="stylesheet" href="../../shared/tokens.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="day-main">
+    <p class="day-eyebrow"><time datetime="2026-12-16">16 December</time></p>
+    <h1>Gift reveal</h1>
+    <p class="day-intro">Three gifts are waiting under the tree. Open one to see what's inside.</p>
+
+    <div class="tree">
+      <h2 class="tree__heading">Under the tree</h2>
+
+      <noscript>
+        <p class="tree__noscript">Opening the gifts needs JavaScript.</p>
+      </noscript>
+
+      <!-- role="list": Safari + VoiceOver drops list semantics with list-style: none -->
+      <ul class="gifts" role="list" data-gifts hidden>
+        <li class="gift gift--1">
+          <button class="gift__button" type="button" data-gift-open="grandma">
+            <span class="gift__box" aria-hidden="true"></span>
+            <span class="gift__tag"><span class="visually-hidden">Open the gift </span>From Grandma</span>
+          </button>
+        </li>
+        <li class="gift gift--2">
+          <button class="gift__button" type="button" data-gift-open="cat">
+            <span class="gift__box" aria-hidden="true"></span>
+            <span class="gift__tag"><span class="visually-hidden">Open the gift </span>From the cat</span>
+          </button>
+        </li>
+        <li class="gift gift--3">
+          <button class="gift__button" type="button" data-gift-open="santa">
+            <span class="gift__box" aria-hidden="true"></span>
+            <span class="gift__tag"><span class="visually-hidden">Open the gift </span>From Santa</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <dialog class="reveal" tabindex="-1" aria-labelledby="grandma-title" data-gift-dialog="grandma">
+      <h2 class="reveal__title" id="grandma-title"><span class="reveal__emoji" aria-hidden="true">🧤</span>Woolly mittens!</h2>
+      <p class="reveal__from">From Grandma</p>
+      <p class="reveal__text">Hand-knitted, a little lumpy, and the warmest thing you'll wear all winter.</p>
+      <form class="reveal__actions" method="dialog">
+        <button class="reveal__close">Close</button>
+      </form>
+    </dialog>
+
+    <dialog class="reveal" tabindex="-1" aria-labelledby="cat-title" data-gift-dialog="cat">
+      <h2 class="reveal__title" id="cat-title"><span class="reveal__emoji" aria-hidden="true">🐭</span>A toy mouse!</h2>
+      <p class="reveal__from">From the cat</p>
+      <p class="reveal__text">Slightly chewed. The cat clearly tested it first, just to be sure.</p>
+      <form class="reveal__actions" method="dialog">
+        <button class="reveal__close">Close</button>
+      </form>
+    </dialog>
+
+    <dialog class="reveal" tabindex="-1" aria-labelledby="santa-title" data-gift-dialog="santa">
+      <h2 class="reveal__title" id="santa-title"><span class="reveal__emoji" aria-hidden="true">⛸️</span>Ice skates!</h2>
+      <p class="reveal__from">From Santa</p>
+      <p class="reveal__text">For twirling on the frozen lake, or at least for standing up on it.</p>
+      <form class="reveal__actions" method="dialog">
+        <button class="reveal__close">Close</button>
+      </form>
+    </dialog>
+  </main>
+  <footer class="day-footer">
+    <a class="back-link" href="../../index.html"><span aria-hidden="true">←</span> Back to the calendar</a>
+  </footer>
+</body>
+</html>
