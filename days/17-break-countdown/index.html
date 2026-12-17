@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>17 December: Break countdown · Deck the DOM</title>
+  <link rel="stylesheet" href="../../shared/tokens.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="day-main">
+    <p class="day-eyebrow"><time datetime="2026-12-17">17 December</time></p>
+    <h1>Break countdown</h1>
+    <p class="day-intro">How long until the laptop closes for Christmas?</p>
+
+    <div class="countdown">
+      <p class="countdown__start">The Christmas break starts on <time datetime="2026-12-18T17:00" data-break-start>Friday 18 December at 17:00</time>.</p>
+      <p class="countdown__left" data-left hidden>Only <span data-left-time></span> to go.</p>
+      <label class="countdown__control" data-seconds-control hidden>
+        Show seconds
+        <input class="switch" type="checkbox" role="switch" data-seconds>
+      </label>
+      <p class="countdown__status" role="status" data-status></p>
+    </div>
+  </main>
+  <footer class="day-footer">
+    <a class="back-link" href="../../index.html"><span aria-hidden="true">←</span> Back to the calendar</a>
+  </footer>
+</body>
+</html>

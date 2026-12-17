@@ -1,0 +1,48 @@
+/* Day 17: Break countdown */
+
+/* ---- Countdown card ---------------------------------------------------- */
+.countdown {
+  max-inline-size: 36rem;
+  margin-inline: auto;
+  padding: var(--space-m);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface);
+  box-shadow: 0 var(--space-3xs) var(--space-s) var(--color-shadow);
+  text-align: center;
+}
+
+.countdown__start::before {
+  content: "🎁" / "";
+  display: block;
+  margin-block-end: var(--space-2xs);
+  font-size: var(--font-size-2xl);
+  line-height: 1;
+}
+
+.countdown__left {
+  margin-block-start: var(--space-s);
+  font-size: var(--font-size-l);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown__control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  margin-block-start: var(--space-s);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.countdown__status:not(:empty) {
+  margin-block-start: var(--space-s);
+  font-size: var(--font-size-l);
+  font-weight: 700;
+}
+
+.countdown__status:not(:empty)::before {
+  content: "🎄" / "";
+  margin-inline-end: var(--space-2xs);
+}

@@ -256,3 +256,35 @@ This is a running list of accessibility mistakes AI made while building Deck the
 - **Tip:** without a `tabindex`, Safari and Firefox on Mac made a modal `<dialog>` itself a tab stop (reached by Shift+Tab from its first control), at 100% and at 400% zoom. Chrome didn't. It isn't because the dialog scrolls, which was the AI's first guess. `tabindex="-1"` on the dialog removes the tab stop.
 
 - **Tip:** in a real Windows contrast theme, 🐭 and 🎄 were drawn as monochrome outlines, but 🧤 stayed in colour.
+
+## Day 17 · Break countdown
+
+- **Mistake:** the AI put the time left in a `<time datetime="P1DT5H12M30S">` inside the sentence "Only … to go." VoiceOver + Chrome split it into three stops. Safari read it in one go but drew its box around "Only" and "to go", not around the time. Neither browser read the duration `datetime`, so the element cost something and gave nothing back.
+  - **WCAG:** no failure (the information is all there, in order), but it made a short sentence harder to read with a screen reader
+  - **Fix:** a plain `<span>`. VoiceOver (Safari and Chrome) and NVDA + Chrome now read one sentence.
+  - **VoiceOver + Chrome, before and after** (a new line is a VO+Right):
+    ```text
+    <time>:
+    Only
+    1 day, 5 hours, 57 minutes and 16 seconds
+    to go.
+
+    <span>:
+    Only 1 day, 5 hours, 57 minutes and 16 seconds to go.
+    ```
+  - **Takeaway:** semantic doesn't automatically mean better for the listener. Check what an element really does in each screen reader, and test one variable at a time: removing the styling first, which made no difference, is what pointed at the `<time>`.
+
+- **Mistake:** the AI said, as a fact, that neither VoiceOver nor NVDA reads `datetime` aloud. VoiceOver + Safari does, on a date. The AI also misread Safari screenshots as proof that `<time>` split the sentence in Safari, when it was Chrome that split it.
+  - **WCAG:** none, but a wrong claim about screen reader output leads to wrong decisions
+  - **Fix:** tested in both browsers:
+    ```text
+    VoiceOver + Safari:  Friday 18 December at 17:00, 18 december 2026 17:00
+    VoiceOver + Chrome:  Friday 18 December at 17:00
+    ```
+  - **Takeaway:** treat the AI's statements about screen reader output as guesses until they're tested, even when they sound certain.
+
+- **Tip:** my idea of leading zeros to keep a ticking line the same width ("05 hours", "09 seconds") looked better than the AI's suggestions (an invisible figure space, or fixed-width boxes around the numbers), but VoiceOver read the zero as the letter O: "O five", "O nine". We went back to plain numbers and accepted a line that changes width a little.
+
+- **Tip:** with text that changes every second, VoiceOver in Safari often draws its box in the wrong place (offset, or split into several boxes), even around a plain `<span>`. With updates once a minute it behaves better. The speech was right the whole time. Same family as the day 15 tip: the VO box isn't the truth.
+
+- **Tip:** in NVDA browse mode, the text of a `<label>` and the switch inside it are separate items. Space on "Show seconds" does nothing, and the switch toggles from the next item. In VoiceOver, VO+Space on the label text clicks the label, which toggles the switch. Both are normal, and there's nothing to fix.
