@@ -2,7 +2,7 @@
 
 **Date:** 17 December 2026 (Thursday, mini build)
 
-> **Status:** built on 17 December. Screen readers tested. The rest of the test checklist is planned for 18 December.
+> **Status:** built on 17 December and tested on 17 and 18 December with VoiceOver + Safari and Chrome, NVDA + Chrome, Chrome's forced colours emulation and a real Windows contrast theme. Every test passes.
 
 ## What we built
 A countdown to the Christmas break, which starts on Friday 18 December 2026 at 17:00. Today's practice was **semantic `<time>` and quiet updates**: a value that changes on its own without talking over the user.
@@ -92,14 +92,18 @@ VoiceOver + Safari:  VO+Space on "Show seconds" toggles the switch
 - **Date eyebrows and hub doors.** Every build page has `<time datetime="2026-12-NN">NN December</time>` above its `h1`, and every hub door has a `<time>` too. VoiceOver + Safari probably reads each one twice, for example "17 December, 17 december 2026". Check it, then decide whether `<time>` earns its place there.
 
 ## Test checklist
-- [ ] **Keyboard:** Tab reaches the switch and then the back link. Space toggles the switch, and focus is visible.
+- [x] **Keyboard:** Tab reaches the switch and then the back link. Space toggles the switch, and focus is visible.
 - [x] **VoiceOver + Safari and Chrome (Mac):** the countdown is read as one sentence, and nothing is announced while it ticks. The start date is read with its `datetime` in Safari.
 - [x] **NVDA + Chrome (Windows):** the countdown reads well in browse mode. The label text and the switch are separate items, and the switch toggles from its own line.
-- [ ] **End message:** with the `datetime` set a minute or two ahead, "The Christmas break has started!" is announced once. After a reload with the time already passed, the message shows.
-- [ ] **Reduced motion:** the switch starts off and the countdown updates once a minute. Changing the setting while the page is open flips the switch.
-- [ ] **Zoom:** works at 320 px wide and at 400% zoom with no horizontal scroll.
+- [x] **End message:** with the `datetime` set a minute or two ahead, "The Christmas break has started!" is announced once. After a reload with the time already passed, the message shows.
+- [x] **Reduced motion:** the switch starts off and the countdown updates once a minute. Changing the setting while the page is open flips the switch.
+- [x] **Zoom:** works at 320 px wide and at 400% zoom with no horizontal scroll.
 - [x] **Contrast (Claude calculated):** countdown and body text 8.39 light / 10.75 dark on the surface. Switch border 6.03 / 6.52 on the surface, thumb 5.51 / 7.89 on its track.
-- [ ] **Targets:** the switch is 52×30 px and its label text is clickable too. The back link is at least 24 px tall.
-- [ ] **Forced colours:** the text is readable, the card edge shows, and the switch's on and off states can be told apart.
+- [x] **Targets:** the switch is 52×30 px and its label text is clickable too. The back link is at least 24 px tall.
+- [x] **Forced colours:** the text is readable, the card edge shows, and the switch's on and off states can be told apart. The "on" track uses `Highlight`. Windows draws the decorative 🎁 as a white outline, and Chrome's emulation keeps it in colour.
 - [x] **Hex audit (Claude ran it):** the grep in `CLAUDE.md` finds nothing.
-- [ ] **Page:** `lang="en"`, the title is "17 December: Break countdown · Deck the DOM", there is one `h1` with the date eyebrow above it, and the back link in the footer works.
+- [x] **Page:** `lang="en"`, the title is "17 December: Break countdown · Deck the DOM", there is one `h1` with the date eyebrow above it, and the back link in the footer works.
+
+## Screenshots
+- [Forced colours, Windows contrast theme](../../screenshots/break-countdown-forced-colors-windows.png)
+- [Forced colours, Chrome emulation](../../screenshots/break-countdown-forced-colors-chrome-emulated.png)
