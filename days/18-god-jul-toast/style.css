@@ -1,0 +1,73 @@
+/* Day 18: God jul toast */
+
+/* ---- Greeting card ----------------------------------------------------- */
+.greetings {
+  max-inline-size: 36rem;
+  margin-inline: auto;
+  padding: var(--space-m);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface);
+  box-shadow: 0 var(--space-3xs) var(--space-s) var(--color-shadow);
+  text-align: center;
+}
+
+.greetings__heading {
+  font-size: var(--font-size-xl);
+}
+
+.greetings__heading::before {
+  content: "💌" / "";
+  display: block;
+  margin-block-end: var(--space-2xs);
+  font-size: var(--font-size-2xl);
+  line-height: 1;
+}
+
+.greetings__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2xs);
+  margin-block-start: var(--space-m);
+  padding: 0;
+  list-style: none;
+}
+
+.greetings__button {
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-m);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-button-bg);
+  color: var(--color-button-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.greetings .toast {
+  text-align: start;
+}
+
+/* In the page flow (below the 64em breakpoint in base.css), the toast has a
+   dashed slot under the buttons that keeps its space, so nothing jumps */
+@media (width < 64em) {
+  .greetings .toast {
+    inline-size: 100%;
+    min-block-size: calc(2.75rem + 2 * var(--space-xs) + 2 * var(--border-width));
+    margin-block-start: var(--space-m);
+    padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-s);
+    border: var(--border-width) dashed var(--color-border-soft);
+    border-radius: var(--radius-m);
+  }
+}
+
+/* Narrow: two lines of message, with Close wrapped below */
+@media (width < 40em) {
+  .greetings .toast {
+    min-block-size: calc(
+      2 * var(--line-height-body) * 1rem + var(--space-2xs) + 2.75rem +
+      2 * var(--space-xs) + 2 * var(--border-width)
+    );
+  }
+}

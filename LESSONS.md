@@ -288,3 +288,21 @@ This is a running list of accessibility mistakes AI made while building Deck the
 - **Tip:** with text that changes every second, VoiceOver in Safari often draws its box in the wrong place (offset, or split into several boxes), even around a plain `<span>`. With updates once a minute it behaves better. The speech was right the whole time. Same family as the day 15 tip: the VO box isn't the truth.
 
 - **Tip:** in NVDA browse mode, the text of a `<label>` and the switch inside it are separate items. Space on "Show seconds" does nothing, and the switch toggles from the next item. In VoiceOver, VO+Space on the label text clicks the label, which toggles the switch. Both are normal, and there's nothing to fix.
+
+## Day 18 · God jul toast
+
+- **Mistake:** the toast's wrapper changed from `display: block` to `flex`, and on wide screens to `position: fixed`, through a `:has()` rule that matched the moment the `role="status"` paragraph got its text. VoiceOver + Safari never announced anything. Chrome and NVDA were fine.
+  - **WCAG:** 4.1.3 Status Messages
+  - **Fix:** the wrapper is always `display: flex` and keeps the same position. Only its edge, padding, background and shadow change when there's a message. Safari now announces every greeting.
+  - **Takeaway:** a live region that's in the HTML from page load isn't enough. Its box, and its parent's box, shouldn't change type (`display`, `position`) at the moment its text arrives. If the region is rebuilt, it looks new, and a new region with text already in it isn't announced (the likely cause in WebKit, not proven). Show and hide a toast with paint and spacing, not with layout type.
+
+- **Mistake:** the AI relied on `role="status"` being atomic by default. The message has three text pieces: "Your", a Swedish "God jul" in `<span lang="sv">` and "is on its way to the neighbours!". VoiceOver + Chrome often read only the last one.
+  - **WCAG:** 4.1.3 Status Messages (half the message wasn't heard)
+  - **Fix:** `aria-atomic="true"`, written out. VoiceOver + Chrome now reads the whole sentence. NVDA never split it.
+  - **Takeaway:** a default in the ARIA spec isn't a default in every browser. When a live message is built from more than one piece, especially with a language switch inside, write `aria-atomic="true"`.
+
+- **Tip:** at first, VoiceOver + Chrome didn't announce the same greeting twice in a row, even though the toast visibly popped up again. After the two fixes above, it does. We didn't test which one fixed it.
+
+- **Tip:** NVDA + Chrome reads a polite `role="status"` straight away, cutting off the name of the button you just pressed. The message itself is heard in full, so there's nothing to fix.
+
+- **Tip:** testing one change at a time paid off again. The stable box went in first and fixed Safari and the zoom jump. `aria-atomic` went in second and fixed Chrome. With both changes at once, we wouldn't know which bug each one fixed.

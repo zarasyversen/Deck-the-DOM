@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18 December: God jul toast · Deck the DOM</title>
+  <link rel="stylesheet" href="../../shared/tokens.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="day-main">
+    <p class="day-eyebrow"><time datetime="2026-12-18">18 December</time></p>
+    <h1><span lang="sv">God jul</span> toast</h1>
+    <p class="day-intro">Send a Christmas greeting, and a little note pops up to say it's on its way.</p>
+
+    <div class="greetings" data-greetings hidden>
+      <h2 class="greetings__heading">Send a <span lang="sv">God jul</span></h2>
+      <!-- role="list": Safari + VoiceOver drops list semantics with list-style: none -->
+      <ul class="greetings__list" role="list">
+        <li><button class="greetings__button" type="button" data-send="Grandma">Send to Grandma</button></li>
+        <li><button class="greetings__button" type="button" data-send="the neighbours">Send to the neighbours</button></li>
+        <li><button class="greetings__button" type="button" data-send="the team">Send to the team</button></li>
+      </ul>
+
+      <div class="toast" data-toast>
+        <p class="toast__message" role="status" aria-atomic="true" data-toast-message></p>
+        <button class="toast__close" type="button" data-toast-close hidden>Close<span class="visually-hidden"> notification</span></button>
+      </div>
+    </div>
+
+    <noscript>
+      <p class="greetings-noscript">Sending greetings needs JavaScript.</p>
+    </noscript>
+  </main>
+  <footer class="day-footer">
+    <a class="back-link" href="../../index.html"><span aria-hidden="true">←</span> Back to the calendar</a>
+  </footer>
+</body>
+</html>

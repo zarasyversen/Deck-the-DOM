@@ -207,9 +207,88 @@ a:hover {
   translate: calc(-1 * (var(--switch-w) - var(--switch-h))) 0;
 }
 
+/* ---- Toast --------------------------------------------------------------
+   <div class="toast">
+     <p class="toast__message" role="status"></p>
+     <button class="toast__close" hidden>Close…</button>
+   </div>
+   The wrapper's display and position never change, so the live region
+   stays the same element in the accessibility tree. Only its box (edge,
+   padding, background) appears while the message has text. */
+.toast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: var(--space-2xs) var(--space-s);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+.toast:has(> .toast__message:not(:empty)) {
+  padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-s);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-m);
+  background-color: var(--color-surface);
+  box-shadow: 0 var(--space-3xs) var(--space-s) var(--color-shadow);
+}
+
+.toast__message {
+  flex: 1 1 12rem;
+  font-weight: 600;
+}
+
+.toast__message:not(:empty)::before {
+  content: "🎄" / "";
+  margin-inline-end: var(--space-2xs);
+}
+
+.toast__close {
+  flex: none;
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-s);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* On wide screens it floats in the bottom corner. At narrow widths and high
+   zoom it stays in the page flow, so it never covers a zoomed-in page. */
+@media (min-width: 64em) {
+  .toast {
+    position: fixed;
+    inset-block-end: var(--space-m);
+    inset-inline-end: var(--space-m);
+    z-index: 10;
+    max-inline-size: 24rem;
+  }
+
+  /* Room to scroll anything out from under it, by hand or by Tab */
+  html:has(.toast__message:not(:empty)) {
+    scroll-padding-block-end: calc(var(--space-2xl) + var(--space-xl));
+  }
+
+  body:has(.toast__message:not(:empty)) {
+    padding-block-end: calc(var(--space-2xl) + var(--space-xl));
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-s);
+  }
+}
+
 /* ---- Motion ------------------------------------------------------------ */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  .toast:has(> .toast__message:not(:empty)) {
+    animation: toast-in var(--duration-slow) var(--ease-bounce);
   }
 }
