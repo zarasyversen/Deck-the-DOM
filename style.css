@@ -160,3 +160,68 @@ a.door__inner .door__label {
 .door.is-today .door__inner {
   border-width: calc(var(--border-width) * 2);
 }
+
+/* ---- God jul greeting (shown by app.js from 18 December) -------------- */
+@media (width < 64em) {
+  .hub-toast {
+    margin-block-end: var(--space-m);
+  }
+}
+
+/* ---- Opened doors -------------------------------------------------------
+   A door panel swung open on the left hinge. Decorative: generated content
+   with no text, so screen readers skip it. */
+a.door__inner::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(-1 * var(--border-width));
+  inset-inline-end: 100%;
+  inline-size: var(--space-2xs);
+  border: var(--border-width) solid currentColor;
+  border-inline-end: 0;
+  border-radius: var(--radius-s) 0 0 var(--radius-s);
+  background-color: var(--door-bg);
+  transform: skewY(-10deg);
+  transform-origin: right;
+}
+
+/* ---- What I learned ---------------------------------------------------- */
+.lessons {
+  margin-block-start: var(--space-2xl);
+}
+
+.lessons__intro {
+  max-inline-size: 60ch;
+  color: var(--color-text-muted);
+}
+
+.lessons__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-s);
+  margin-block-start: var(--space-m);
+  padding: 0;
+  list-style: none;
+}
+
+.lesson {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-m);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface);
+  box-shadow: 0 var(--space-3xs) var(--space-s) var(--color-shadow);
+}
+
+.lesson__title {
+  font-size: var(--font-size-l);
+}
+
+.lesson__day {
+  margin-block-start: auto;
+  padding-block-start: var(--space-2xs);
+  font-size: var(--font-size-s);
+  font-weight: 600;
+}

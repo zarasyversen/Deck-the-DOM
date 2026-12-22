@@ -266,11 +266,11 @@ a:hover {
   }
 
   /* Room to scroll anything out from under it, by hand or by Tab */
-  html:has(.toast__message:not(:empty)) {
+  html:has(.toast:not([hidden]) > .toast__message:not(:empty)) {
     scroll-padding-block-end: calc(var(--space-2xl) + var(--space-xl));
   }
 
-  body:has(.toast__message:not(:empty)) {
+  body:has(.toast:not([hidden]) > .toast__message:not(:empty)) {
     padding-block-end: calc(var(--space-2xl) + var(--space-xl));
   }
 }

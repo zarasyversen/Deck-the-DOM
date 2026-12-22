@@ -21,7 +21,12 @@
   </header>
 
   <main class="hub-main">
-    <h2 class="hub-heading">The calendar</h2>
+    <div class="toast hub-toast" data-greeting hidden>
+      <p class="toast__message"><span lang="sv">God jul!</span> All 14 builds are open. Thanks for stopping by.</p>
+      <button class="toast__close" type="button" data-greeting-close>Close<span class="visually-hidden"> greeting</span></button>
+    </div>
+
+    <h2 class="hub-heading" tabindex="-1" data-calendar-heading>The calendar</h2>
 
     <!--
       Each door is a list item. To open a door when its build is ready,
@@ -142,6 +147,29 @@
         </a>
       </li>
     </ol>
+
+    <section class="lessons">
+      <h2 class="hub-heading">What I learned</h2>
+      <p class="lessons__intro">AI got accessibility wrong in small, surprising ways, and testing with real screen readers caught it. These are my favourite lessons. The full list is in <code>LESSONS.md</code>.</p>
+      <!-- role="list": Safari + VoiceOver drops list semantics with list-style: none -->
+      <ul class="lessons__list" role="list">
+        <li class="lesson">
+          <h3 class="lesson__title">A live region needs a steady box</h3>
+          <p>When my toast's box changed layout at the moment its text arrived, VoiceOver + Safari never announced it. Being in the HTML from page load wasn't enough.</p>
+          <p class="lesson__day">From <a href="days/18-god-jul-toast/index.html">18 December: <span lang="sv">God jul</span> toast</a></p>
+        </li>
+        <li class="lesson">
+          <h3 class="lesson__title">Don't add announcements just in case</h3>
+          <p>Twice, an extra <code>aria-live</code> or <code>aria-describedby</code> added "to be safe" made screen readers say things twice. An extra announcement is a bug too.</p>
+          <p class="lesson__day">From <a href="days/15-wish-list/index.html">15 December: Wish list</a> and <a href="days/16-gift-reveal/index.html">16 December: Gift reveal</a></p>
+        </li>
+        <li class="lesson">
+          <h3 class="lesson__title">Test one change at a time</h3>
+          <p>An <code>aria-hidden</code> emoji at the start of a list item hid the whole item from VoiceOver + Safari. The AI's guess at the cause was wrong. Changing one thing at a time found the real one.</p>
+          <p class="lesson__day">From <a href="days/02-cookie-match/index.html">2 December: Cookie match</a></p>
+        </li>
+      </ul>
+    </section>
   </main>
 </body>
 </html>

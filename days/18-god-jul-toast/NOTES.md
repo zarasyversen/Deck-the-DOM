@@ -68,6 +68,13 @@ is on its way to the neighbours
 
 **NVDA + Chrome** announces the message straight away, even while it's still reading the button I just pressed, although `role="status"` is polite. Only the button's name gets cut off, and the message is heard in full. NVDA never split the message.
 
+## Hub finale
+On the last day, the hub became a finished showcase:
+- **Opened doors:** the 14 build doors have a decorative door panel standing open on its left hinge. It's an empty `::before` with a `currentColor` edge, so screen readers skip it and forced colours keep its edge. The 4 weekend doors keep their ribbon and aren't links.
+- **Greeting:** from 18 December, `app.js` shows the shared toast: "🎄 God jul! All 14 builds are open. Thanks for stopping by." It isn't a live region, because it's there on page load and isn't news, so it's read in page order, first in `main`. On a wide screen it floats in the corner, which means Tab reaches its Close button first, while it's drawn at the bottom. Close, or Esc from anywhere, hides it, and focus moves to the "The calendar" heading (`tabindex="-1"`) if it was on Close. It greets on every visit, with no `sessionStorage`.
+- **What I learned:** an `h2` with my three favourite lessons as cards, each with an `h3` and links to its day: a live region needs a steady box (day 18), don't add announcements just in case (days 15 and 16), and test one change at a time (day 2).
+- **Testing:** I didn't test the hub finale by hand. Claude reviewed the code, ran the hex audit and checked screenshots at wide, dark and 320 px. Links on the lesson cards are 5.73 light and 4.97 dark on the surface.
+
 ## Test checklist
 - [x] **Keyboard:** Tab goes through the three Send buttons, Close (when the toast is open) and the back link. Close returns focus to the button that sent the greeting. Esc closes from anywhere, and focus stays where it was unless it was on Close.
 - [x] **VoiceOver + Safari and Chrome (Mac):** every greeting is announced once, as a whole sentence, including the same greeting twice in a row. Closing says nothing.
